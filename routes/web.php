@@ -5,8 +5,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Auth\LoginController;
 
 Route::get('/', function () {
-    return view('welcome');
-    
+    return view('modulo2.home');
 });
 
     // Rutas de autenticación (solo invitados)
