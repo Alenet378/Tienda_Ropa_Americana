@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\PrendaController;
+use App\Http\Controllers\PrendaControllerG;
 use App\Http\Controllers\Admin\FardoController;
 use App\Http\Controllers\Admin\MarcaController;
 use App\Http\Controllers\Admin\CondicionController;
@@ -18,13 +19,13 @@ Route::get('/', function () {
 });
 
 // Ruta para la busqueda de prendas
-Route::get('/buscar-prendas', [PrendaController::class, 'buscar'])
+Route::get('/buscar-prendas', [PrendaControllerG::class, 'buscar'])
     ->name('prendas.buscar');
 
-Route::get('/catalogo-piezas-unicas', [PrendaController::class, 'catalogo'])
+Route::get('/catalogo-piezas-unicas', [PrendaControllerG::class, 'catalogo'])
     ->name('prendas.catalogo');
 
-Route::get('/catalogo-prendas', [PrendaController::class, 'filtrarCatalogo'])
+Route::get('/catalogo-prendas', [PrendaControllerG::class, 'filtrarCatalogo'])
     ->name('prendas.catalogo.filtrar');
 
 

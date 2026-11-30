@@ -10,7 +10,7 @@ use App\Models\TipoPrenda;
 use App\Models\Talla;
 use App\Models\Condicion;
 
-class PrendaController extends Controller
+class PrendaControllerG extends Controller
 {
     public function index()
     {
