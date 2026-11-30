@@ -1,2 +1,7 @@
 *
 !.gitignore
+
+!app/
+!app/public/
+!app/public/prendas/
+!app/public/prendas/**
