@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Prenda;
+use App\Models\EstadoPrenda;
 
 class PrendaController extends Controller
 {
@@ -96,6 +97,31 @@ class PrendaController extends Controller
     {
         $prenda->delete();
         return redirect()->route('prenda.index')->with('success', '¡Cliente eliminado del inventario!');
+
+    }
+
+    public function buscar(Request $request){
+        // Valida el texto ingresado
+        $request->validate(['buscar' => 'required|string|max:100',]);
+
+        $termino = trim($request->input('buscar'));
+
+        $prendas = Prenda::with(['marca','tipoPrenda','estado'])->whereHas('estado',function ($query){
+            $query->where('nombre','Disponible');
+        })->where(function ($query) use ($termino){
+            // Busaqueda en los nombres, descripcion, marca o categoria
+            $query->where('nombre','like','%{$termino}%')
+            ->orWhere('descripcion', 'like','%{$termino}%')
+            ->orWhereHas('marca',function($marca) use ($termino){
+                $marca->where('nombre','like',"%{$termino}%");
+            })
+            ->orWhereHas('tipoPrenda',function($tipo) use ($termino){
+                $tipo->where('nombre','like',"%{$termino}%");
+            });
+        })->get();
+
+        // devuelve en formato json
+        return response()->json($prendas);
 
     }
 }
