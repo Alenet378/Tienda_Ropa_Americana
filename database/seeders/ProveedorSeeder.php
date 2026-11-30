@@ -21,6 +21,6 @@ class ProveedorSeeder extends Seeder
         ['nombre' => 'Divas Shop', 'telefono' => '98778654'],
 
 
-        ])
+        ]);
     }
 }

@@ -20,6 +20,6 @@ class DropSemanalSeeder extends Seeder
         ['nombre' => 'Drop Diciembre Semana 3', 'fecha_lanzamiento' => '2026-12-15'],
         ['nombre' => 'Drop Diciembre Semana 4', 'fecha_lanzamiento' => '2026-12-22'],
         ['nombre' => 'Drop Diciembre Semana 5', 'fecha_lanzamiento' => '2026-12-29'],
-        ])
+        ]);
     }
 }

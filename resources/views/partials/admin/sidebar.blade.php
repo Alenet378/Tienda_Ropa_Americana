@@ -1,8 +1,8 @@
 <div class="sidebar sidebar-dark sidebar-fixed border-end" id="sidebar">
     <div class="sidebar-header border-bottom">
         <div class="sidebar-brand me-auto">
-            <span class="sidebar-brand-full fw-bold">Thrift Store</span>
-            <span class="sidebar-brand-narrow fw-bold">TS</span>
+            <span class="sidebar-brand-full fw-bold">Lorena Boutique</span>
+            <span class="sidebar-brand-narrow fw-bold">LB</span>
         </div>
         <button class="btn-close d-lg-none" type="button" data-coreui-theme="dark" aria-label="Close"
                 onclick="coreui.Sidebar.getInstance(document.querySelector('#sidebar')).toggle()"></button>

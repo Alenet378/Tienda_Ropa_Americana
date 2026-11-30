@@ -23,7 +23,7 @@ class FardoSeeder extends Seeder
             'costos_adicionales' => 500,
             'peso' => 35,
             'cantidad_estimada' => 5,
-            'fecha_llegada' => '2016-11-01',
+            'fecha_llegada' => '2026-11-01',
         ],
 
         [
@@ -34,7 +34,7 @@ class FardoSeeder extends Seeder
             'costos_adicionales' => 450,
             'peso' => 30,
             'cantidad_estimada' => 5,
-            'fecha_llegada' => '2016-11-03',
+            'fecha_llegada' => '2026-11-03',
         ],
 
         [
@@ -45,7 +45,7 @@ class FardoSeeder extends Seeder
             'costos_adicionales' => 650,
             'peso' => 40,
             'cantidad_estimada' => 5,
-            'fecha_llegada' => '2016-11-10',
+            'fecha_llegada' => '2026-11-10',
         ],
 
         [
@@ -56,9 +56,9 @@ class FardoSeeder extends Seeder
             'costos_adicionales' => 700,
             'peso' => 45,
             'cantidad_estimada' => 5,
-            'fecha_llegada' => '2016-11-12',
+            'fecha_llegada' => '2026-11-12',
         ],
 
-        ]) 
+        ]);
     }
 }
