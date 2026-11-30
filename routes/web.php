@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 
+// Ruta default para el home
 Route::get('/', function () {
     return view('modulo2.home');
 });
