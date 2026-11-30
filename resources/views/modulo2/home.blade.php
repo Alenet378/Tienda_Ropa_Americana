@@ -274,32 +274,31 @@
         </div>
         <!--/ Featured Brands-->
 
+
 <!-- Buscador -->
-    <section class="container py-4">
+<section class="container py-4">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Encuentra tu próximo estilo</h2>
+        <p class="text-muted">Busca entre nuestras piezas únicas.</p>
+    </div>
 
-        <div class="text-center mb-4">
-            <h2 class="fw-bold">Encuentra tu próximo estilo</h2>
-            <p class="text-muted">
-                Busca entre nuestras piezas únicas.
-            </p>
+    <form id="formularioBusqueda">
+        <div class="input-group input-group-lg">
+            <input
+                type="search" id="buscadorPrendas" name="buscar"
+                class="form-control"placeholder="Buscar prendas, marcas o categorías...">
+
+            <button class="btn btn-dark" type="submit">
+                <i class="ri-search-line"></i> Buscar
+            </button>
         </div>
+    </form>
 
-        <form action="{{ url('/catalogo') }}" method="GET">
-            <div class="input-group input-group-lg">
+    <!-- Contenedor de busqueda -->
+    <div id="resultadosBusqueda" class="mt-4">
+    </div>
+</section>
 
-                <input type="search"
-                       name="buscar"
-                       class="form-control"
-                       placeholder="Buscar prendas, marcas o categorías...">
-
-                <button class="btn btn-dark" type="submit">
-                    <i class="ri-search-line"></i> Buscar
-                </button>
-
-            </div>
-        </form>
-
-    </section>
 
 
 
@@ -353,6 +352,76 @@
         actualizarContadores();
         setInterval(actualizarContadores, 1000);
     });
+
+
+    //Comportamiento del buscador
+document.addEventListener('DOMContentLoaded', () => {
+
+    // Obtiene los elementos del DOM
+    const formulario = document.getElementById('formularioBusqueda');
+    const buscador = document.getElementById('buscadorPrendas');
+    const resultados = document.getElementById('resultadosBusqueda');
+    const boton = formulario.querySelector('button[type="submit"]');
+    const urlBusqueda = @json(route('prendas.buscar'));
+
+
+    formulario.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const termino = buscador.value.trim();
+        if (!termino) {
+            resultados.textContent = 'Describe tu prenda';
+            buscador.focus();
+            return;
+        }
+
+        try {
+            boton.disabled = true;
+            resultados.textContent = 'Buscando prendas...';
+            const parametros = new URLSearchParams({
+                buscar: termino
+            });
+
+            const respuesta = await fetch(
+                `${urlBusqueda}?${parametros.toString()}`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                }
+            );
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    datos.message || 'No se pudo realizar la búsqueda.'
+                );
+            }
+
+            if (!Array.isArray(datos)) {
+                throw new Error('La respuesta del servidor no es válida.');
+            }
+
+            console.table(datos);
+
+            resultados.textContent = datos.length > 0
+                ? `Se encontraron ${datos.length} prendas.`
+                : 'No se encontraron prendas disponibles.';
+
+        } catch (error) {
+
+            console.error('Error en la búsqueda:', error);
+            resultados.textContent = error.message;
+
+        } finally {
+
+            boton.disabled = false;
+        }
+    });
+});
+
 
 </script>
 

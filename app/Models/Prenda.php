@@ -11,7 +11,7 @@ class Prenda extends Model
     protected $fillable = [
         'fardo_id', 'drop_id', 'marca_id', 'tipo_prenda_id', 'talla_id',
         'condicion_id', 'estado_id', 'sku', 'nombre', 'descripcion',
-        'precio', 'fecha_ingreso',
+        'precio', 'fecha_ingreso','imagen',
     ];
 
     protected function casts(): array

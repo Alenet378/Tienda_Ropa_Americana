@@ -28,6 +28,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Blusa elegante de color azul con mangas largas abullonadas y escote amplio',
             'precio' => 220,
             'fecha_ingreso' => '2026-11-01',
+            'imagen' => 'prendas/blusa/azul.jpg',
         ],
 
         [
@@ -43,6 +44,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Blusa casual corta con mangas de volantes y detalles de capas en sus laterales',
             'precio' => 225,
             'fecha_ingreso' => '2026-11-01',
+            'imagen' => 'prendas/blusa/blanco.jpg',
         ],
 
         [
@@ -58,6 +60,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Blusa casual de manga larga abullonada con botones delanteros y cuello redondo',
             'precio' => 220,
             'fecha_ingreso' => '2026-11-01',
+            'imagen' => 'prendas/blusa/naranja.jpg',
         ],
 
         [
@@ -73,6 +76,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Camisa casual elegante de manga corta, con cuello en V, botones delanteros y mangas amplias',
             'precio' => 285,
             'fecha_ingreso' => '2026-11-03',
+            'imagen' => 'prendas/camisa/blanco.jpg',
         ],
 
         [
@@ -88,6 +92,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Camisa formal de manga larga, con cuello clásio, botones delanteros y puños ajustados',
             'precio' => 225,
             'fecha_ingreso' => '2026-11-03',
+            'imagen' => 'prendas/camisa/formal.jpg',
         ],
 
         [
@@ -103,6 +108,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Camisa formal de manga larga, con camisero, botones delanteros y mangas ligeramente holgadas',
             'precio' => 225,
             'fecha_ingreso' => '2026-11-03',
+            'imagen' => 'prendas/camisa/formal2.jpg',
         ],
 
         [
@@ -118,6 +124,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Cartera con textura acanalada y herrajes metálicos claros',
             'precio' => 385,
             'fecha_ingreso' => '2026-11-10',
+            'imagen' => 'prendas/cartera/blanco.jpg',
         ],
 
         [
@@ -133,6 +140,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Cartera tipo bolso de hombro de formato rectangulkar y solapa frontal, con cadena combinada de cadena plateada y material negro',
             'precio' => 385,
             'fecha_ingreso' => '2026-11-10',
+            'imagen' => 'prendas/cartera/negro.jpg',
         ],
 
         [
@@ -148,6 +156,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Cartera de tamaño mediano con asas superiores dobles, tiras frointales metálicos y doseño sobrio de lineas definidas',
             'precio' => 385,
             'fecha_ingreso' => '2026-11-10',
+            'imagen' => 'prendas/cartera/verde.jpg',
         ],
 
         [
@@ -163,6 +172,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Falda de largo midi, con cintura alta y diseño de encaje en la parte inferior',
             'precio' => 220,
             'fecha_ingreso' => '2026-11-01',
+            'imagen' => 'prendas/falda/azul.jpg',
         ],
 
         [
@@ -178,6 +188,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Falda larga con estampado deocrativo, cintura elástica y diseño holgado',
             'precio' => 200,
             'fecha_ingreso' => '2026-11-01',
+            'imagen' => 'prendas/falda/beige.jpg',
         ],
 
         [
@@ -193,6 +204,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Falda larerga con cintura alta y varios volantes en la parte inferior',
             'precio' => 270,
             'fecha_ingreso' => '2026-11-01',
+            'imagen' => 'prendas/falda/negro.jpg',
         ],
 
         [
@@ -208,6 +220,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Mono largo de corte amplio y pierna holgada, sin mangas y con diseño sencillo',
             'precio' => 380,
             'fecha_ingreso' => '2026-11-03',
+            'imagen' => 'prendas/mono/gris.jpg',
         ],
 
         [
@@ -223,6 +236,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Mono largo de corte recto y fluido, cuello alto y sin mangas.',
             'precio' => 360,
             'fecha_ingreso' => '2026-11-03',
+            'imagen' => 'prendas/mono/lila.jpg',
         ],
 
         [
@@ -238,6 +252,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => ' Mono largo de silueta entallada y pierna recta, con escote en v pronunciado y manga corta',
             'precio' => 380,
             'fecha_ingreso' => '2026-11-03',
+            'imagen' => 'prendas/mono/negro.jpg',
         ], 
 
         [
@@ -253,6 +268,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Pantalon negro de cuero, con diseño ajustado y acabado brilante',
             'precio' => 200,
             'fecha_ingreso' => '2026-11-03',
+            'imagen' => 'prendas/pantalon/cuero.jpg',
         ],
 
         [
@@ -268,6 +284,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Pantalon de mezclilla de pierna ancha, corte recto y diseño clásico',
             'precio' => 250,
             'fecha_ingreso' => '2026-11-03',
+            'imagen' => 'prendas/pantalon/jean.jpg',
         ],
 
         [
@@ -283,6 +300,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Pantalon largo de tela, con corte recto y diseño sencillo',
             'precio' => 220,
             'fecha_ingreso' => '2026-11-03',
+            'imagen' => 'prendas/pantalon/tela.jpg',
         ],
 
         [
@@ -298,6 +316,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Sueter de manga larga, con cuello alto y diseño sutil',
             'precio' => 240,
             'fecha_ingreso' => '2026-11-01',
+            'imagen' => 'prendas/sueter/azul.jpg',
         ],
 
         [
@@ -313,6 +332,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Sueter de manga larga, con cuello v y bordes decorados con lineas negras',
             'precio' => 225,
             'fecha_ingreso' => '2026-11-01',
+            'imagen' => 'prendas/sueter/blanco.jpg',
         ],
 
         [
@@ -328,6 +348,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Sueter de manga larga, con cuello alto, cierre frontal y diseño ajustado',
             'precio' => 285,
             'fecha_ingreso' => '2026-11-01',
+            'imagen' => 'prendas/sueter/negro.jpg',
         ],
 
         [
@@ -343,6 +364,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Vestido midi de diseño combinado que simula un chaleco negro sobre una acmisa e manga larga celeste.',
             'precio' => 320,
             'fecha_ingreso' => '2026-11-01',
+            'imagen' => 'prendas/vestido/conmangas.jpg',
         ],
 
         [
@@ -358,6 +380,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Vestido corto por encima de la rodilla, sin mangas, con escote en v adornado por un cuello tipo poloen tono celeste',
             'precio' => 350,
             'fecha_ingreso' => '2026-11-01',
+            'imagen' => 'prendas/vestido/negro.jpg',
         ],
 
         [
@@ -373,6 +396,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Vestido midi sin  mangas, con escote en v, corte entallado a la cintura y falda fluida',
             'precio' => 370,
             'fecha_ingreso' => '2026-11-01',
+            'imagen' => 'prendas/vestido/salmon.jpg',
         ],
 
         [
@@ -388,6 +412,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Sandalia plana, abierta con una tira delgada entre los dedos',
             'precio' => 300,
             'fecha_ingreso' => '2026-11-12',
+            'imagen' => 'prendas/zapato/sandalia.jpg',
         ],
 
         [
@@ -403,6 +428,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Zapato cerrado en la punta, con tacón alto y una correa decorativa',
             'precio' => 320,
             'fecha_ingreso' => '2026-11-12',
+            'imagen' => 'prendas/zapato/tacon.jpg',
         ],
 
         [
@@ -418,6 +444,7 @@ class PrendaSeeder extends Seeder
             'descripcion' => 'Zapato cerrado con tacon ancho y diseño clásico tipo mocasin',
             'precio' => 300,
             'fecha_ingreso' => '2026-11-12',
+            'imagen' => 'prendas/zapato/tacongrueso.jpg',
         ],
 
         ]);

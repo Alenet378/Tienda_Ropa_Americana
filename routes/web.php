@@ -3,11 +3,16 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\PrendaController;
 
 // Ruta default para el home
 Route::get('/', function () {
     return view('modulo2.home');
 });
+
+// Ruta para la busqueda de prendas
+Route::get('/buscar-prendas', [PrendaController::class, 'buscar'])
+    ->name('prendas.buscar');
 
     // Rutas de autenticación (solo invitados)
     Route::middleware('guest')->group(function () {
