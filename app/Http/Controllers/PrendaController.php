@@ -121,43 +121,56 @@ class PrendaController extends Controller
 
     }
 
-    public function buscar(Request $request){
-        // Validacion
-        $request->validate(['buscar' => 'required|string|max:100',]);
-        $termino = trim($request->input('buscar'));
+    
+public function buscar(Request $request)
+{
+    // Validación
+    $request->validate([
+        'buscar' => 'required|string|max:100',
+    ]);
 
-        $prendas = Prenda::with(['marca', 'tipoPrenda', 'estado'])
-            ->whereHas('estado', function ($query) {
-                $query->where('nombre', 'Disponible');
-            })
-            ->where(function ($query) use ($termino) {
+    $termino = trim($request->input('buscar'));
 
-                // Buscar por nombre, decsripcion, marca o categoria
-                $query->whereRaw(
+    $prendas = Prenda::with(['marca', 'tipoPrenda', 'estado'])
+        ->whereHas('estado', function ($query) {
+            $query->where('nombre', 'Disponible');
+        })
+        ->where(function ($query) use ($termino) {
+
+            // Buscar por nombre, descripción, marca o categoría
+            $query->whereRaw(
+                "nombre COLLATE utf8mb4_general_ci LIKE ?",
+                ["%{$termino}%"]
+            )
+            ->orWhereRaw(
+                "descripcion COLLATE utf8mb4_general_ci LIKE ?",
+                ["%{$termino}%"]
+            )
+            ->orWhereHas('marca', function ($marca) use ($termino) {
+                $marca->whereRaw(
                     "nombre COLLATE utf8mb4_general_ci LIKE ?",
                     ["%{$termino}%"]
-                )
-                ->orWhereRaw(
-                    "descripcion COLLATE utf8mb4_general_ci LIKE ?",
-                    ["%{$termino}%"]
-                )
-                ->orWhereHas('marca', function ($marca) use ($termino) {
-                    $marca->whereRaw(
-                        "nombre COLLATE utf8mb4_general_ci LIKE ?",
-                        ["%{$termino}%"]
-                    );
-                })
-                ->orWhereHas('tipoPrenda', function ($tipo) use ($termino) {
-                    $tipo->whereRaw(
-                        "nombre COLLATE utf8mb4_general_ci LIKE ?",
-                        ["%{$termino}%"]
-                    );
-                });
+                );
             })
-            ->get();
+            ->orWhereHas('tipoPrenda', function ($tipo) use ($termino) {
+                $tipo->whereRaw(
+                    "nombre COLLATE utf8mb4_general_ci LIKE ?",
+                    ["%{$termino}%"]
+                );
+            });
+        })
+        ->get();
 
-    // devuelve en formato json
-        return response()->json($prendas);
+    // Agregar la URL pública de cada imagen
+    $prendas->transform(function ($prenda) {
+        $prenda->imagen_url = $prenda->imagen
+            ? \Illuminate\Support\Facades\Storage::disk('public')->url($prenda->imagen)
+            : null;
 
-    }
+        return $prenda;
+    });
+
+    return response()->json($prendas);
+}
+
 }

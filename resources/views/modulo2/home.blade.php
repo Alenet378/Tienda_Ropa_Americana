@@ -405,11 +405,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             console.table(datos);
+            mostrarPrendas(datos, resultados);
 
-            resultados.textContent = datos.length > 0
-                ? `Se encontraron ${datos.length} prendas.`
-                : 'No se encontraron prendas disponibles.';
-
+        
         } catch (error) {
 
             console.error('Error en la búsqueda:', error);
@@ -421,6 +419,110 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+
+function mostrarPrendas(prendas, resultados) {
+
+    // Limpiar resultados anteriores
+    resultados.replaceChildren();
+
+    // Comprobar si existen prendas
+    if (prendas.length === 0) {
+        resultados.textContent =
+            'No se encontraron prendas disponibles.';
+        return;
+    }
+
+    const encabezado = document.createElement('h4');
+    encabezado.className = 'fw-bold mb-4';
+    encabezado.textContent = `Prendas encontradas: ${prendas.length}`;
+
+    // Contenedor en malla
+    const fila = document.createElement('div');
+    fila.className = 'row g-4';
+
+    prendas.forEach((prenda) => {
+
+        const columna = document.createElement('div');
+        columna.className = 'col-12 col-sm-6 col-lg-3';
+
+        const contenido = document.createElement('div');
+        contenido.className = 'h-100';
+
+        // Imagen
+        const imagen = document.createElement('picture');
+        imagen.className = 'd-block mb-3 img-clip-shape-one';
+
+        if (prenda.imagen_url) {
+
+            const fotografia = document.createElement('img');
+            fotografia.src = prenda.imagen_url;
+            fotografia.alt = prenda.nombre;
+            fotografia.className = 'img-fluid w-100';
+            fotografia.style.aspectRatio = '4 / 5';
+            fotografia.style.objectFit = 'cover';
+
+            imagen.appendChild(fotografia);
+
+        } else {
+
+            // Imagen temporal si la prenda no tiene fotografía
+            const espacioImagen = document.createElement('div');
+            espacioImagen.className =
+                'bg-light d-flex align-items-center justify-content-center';
+
+            espacioImagen.style.aspectRatio = '4 / 5';
+
+            const icono = document.createElement('i');
+            icono.className = 'ri-t-shirt-line text-secondary';
+            icono.style.fontSize = '3rem';
+
+            espacioImagen.appendChild(icono);
+            imagen.appendChild(espacioImagen);
+        }
+
+        const marca = document.createElement('p');
+        marca.className = 'title-small mb-2 text-muted';
+        marca.textContent = prenda.marca?.nombre ?? 'Sin marca';
+
+        const nombre = document.createElement('h4');
+        nombre.className = 'lead fw-bold';
+        nombre.textContent = prenda.nombre;
+
+        const categoria = document.createElement('p');
+        categoria.className = 'text-muted mb-2';
+        categoria.textContent = prenda.tipo_prenda?.nombre ?? 'Sin categoría';
+
+        const descripcion = document.createElement('p');
+        descripcion.className = 'small text-muted mb-2';
+        descripcion.textContent = prenda.descripcion ?? 'Sin descripción';
+
+        const precio = document.createElement('h5');
+        precio.className = 'fw-bold mb-3';
+        precio.textContent = `L. ${prenda.precio}`;
+
+        const boton = document.createElement('span');
+        boton.className = 'btn btn-psuedo align-self-start';
+        boton.textContent = 'Ver prenda';
+
+        // Construir tarjeta
+        contenido.append(
+            imagen,
+            marca,
+            nombre,
+            categoria,
+            descripcion,
+            precio,
+            boton
+        );
+
+        columna.appendChild(contenido);
+        fila.appendChild(columna);
+    });
+
+    resultados.append(encabezado, fila);
+}
+
 
 
 </script>
