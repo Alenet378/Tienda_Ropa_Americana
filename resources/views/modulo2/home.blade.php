@@ -35,7 +35,7 @@
                 <div class="swiper-slide position-relative h-100 w-100">
                   <div class="w-100 h-100 overflow-hidden position-absolute z-index-1 top-0 start-0 end-0 bottom-0">
                     <div class="w-100 h-100 bg-img-cover bg-pos-center-center overflow-hidden" data-swiper-parallax="-100"
-                      style=" will-change: transform; background-image: url('{{ asset('theme/assets/images/banners/Banner1.jpg') }}')">
+                      style=" will-change: transform; background-image: url('{{ asset('theme/assets/images/banners/Banner1.png') }}')">
                     </div>
                   </div>
                   <div
@@ -46,30 +46,31 @@
                     <div data-swiper-parallax-y="-25">
                       <a href="./category.html" class="btn btn-psuedo text-black" role="button">Nuevas prendas unicas en camino</a>
                     </div>
-                    <div class="d-flex justify-content-center gap-3 text-dark"
-                     id="countdown">
+                    
+                    <div class="countdown d-flex justify-content-center gap-3">
 
-                    <div>
-                        <h2 id="dias">00</h2>
-                        <small>DÍAS</small>
+                        <div>
+                            <h2 data-time="dias">00</h2>
+                            <small>DÍAS</small>
+                        </div>
+
+                        <div>
+                            <h2 data-time="horas">00</h2>
+                            <small>HORAS</small>
+                        </div>
+
+                        <div>
+                            <h2 data-time="minutos">00</h2>
+                            <small>MIN</small>
+                        </div>
+
+                        <div>
+                            <h2 data-time="segundos">00</h2>
+                            <small>SEG</small>
+                        </div>
+
                     </div>
 
-                    <div>
-                        <h2 id="horas">00</h2>
-                        <small>HORAS</small>
-                    </div>
-
-                    <div>
-                        <h2 id="minutos">00</h2>
-                        <small>MIN</small>
-                    </div>
-
-                    <div>
-                        <h2 id="segundos">00</h2>
-                        <small>SEG</small>
-                    </div>
-
-                </div>
                   </div>
                 </div>
                 <!-- /Slide-->
@@ -89,30 +90,31 @@
                     <div data-swiper-parallax-y="-25">
                       <a href="./category.html" class="btn btn-psuedo text-black" role="button">Nuevas Prendas Unicas En Camino</a>
                     </div>
-                    <div class="d-flex justify-content-center gap-3"
-                     id="countdown">
+                    
+                    <div class="countdown d-flex justify-content-center gap-3">
 
-                    <div>
-                        <h2 id="dias">00</h2>
-                        <small>DÍAS</small>
+                        <div>
+                            <h2 data-time="dias">00</h2>
+                            <small>DÍAS</small>
+                        </div>
+
+                        <div>
+                            <h2 data-time="horas">00</h2>
+                            <small>HORAS</small>
+                        </div>
+
+                        <div>
+                            <h2 data-time="minutos">00</h2>
+                            <small>MIN</small>
+                        </div>
+
+                        <div>
+                            <h2 data-time="segundos">00</h2>
+                            <small>SEG</small>
+                        </div>
+
                     </div>
 
-                    <div>
-                        <h2 id="horas">00</h2>
-                        <small>HORAS</small>
-                    </div>
-
-                    <div>
-                        <h2 id="minutos">00</h2>
-                        <small>MIN</small>
-                    </div>
-
-                    <div>
-                        <h2 id="segundos">00</h2>
-                        <small>SEG</small>
-                    </div>
-
-                </div>
                   </div>
                 </div>
                 <!-- /Slide-->
@@ -123,44 +125,14 @@
               <div class="swiper-pagination swiper-pagination-bullet-light"></div>
             
             </div>
-            <!-- / Swiper Info-->        </section>
+        </section>
         <!--/ Top Banner-->
 
-
-
-
-        <!-- Sugerencias -->
-
-    
-    <!-- Buscador -->
-    <section class="container py-4">
-
-        <div class="text-center mb-4">
-            <h2 class="fw-bold">Encuentra tu próximo estilo</h2>
-            <p class="text-muted">
-                Busca entre nuestras piezas únicas.
-            </p>
+        <!-- Flecha para indicar que la pagina sigue -->
+        <div class="text-center py-3">
+            <i class="ri-arrow-down-line fs-1 text-black" style="font-size: 3rem !important;"></i>
         </div>
 
-        <form action="{{ url('/catalogo') }}" method="GET">
-            <div class="input-group input-group-lg">
-
-                <input type="search"
-                       name="buscar"
-                       class="form-control"
-                       placeholder="Buscar prendas, marcas o categorías...">
-
-                <button class="btn btn-dark" type="submit">
-                    <i class="ri-search-line"></i> Buscar
-                </button>
-
-            </div>
-        </form>
-
-    </section>
-
-    <!-- Carrusel de marcas -->
-    <!-- Aquí trasladaremos el carrusel existente de master.blade.php -->
       <!-- Featured Brands-->
         <div class="brand-section container-fluid" data-aos="fade-in">
             <div class="bg-overlay-sides-white-to-transparent bg-white py-5 py-md-7">
@@ -302,5 +274,86 @@
         </div>
         <!--/ Featured Brands-->
 
+<!-- Buscador -->
+    <section class="container py-4">
+
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Encuentra tu próximo estilo</h2>
+            <p class="text-muted">
+                Busca entre nuestras piezas únicas.
+            </p>
+        </div>
+
+        <form action="{{ url('/catalogo') }}" method="GET">
+            <div class="input-group input-group-lg">
+
+                <input type="search"
+                       name="buscar"
+                       class="form-control"
+                       placeholder="Buscar prendas, marcas o categorías...">
+
+                <button class="btn btn-dark" type="submit">
+                    <i class="ri-search-line"></i> Buscar
+                </button>
+
+            </div>
+        </form>
+
+    </section>
+
+
+
+<script>
+    //Actualiza el contador de drops
+    function actualizarContadores() {
+
+        const ahora = new Date();
+
+        // Calcula el próximo viernes a las 9:00 AM
+        const proximoDrop = new Date(ahora);
+
+        let diasRestantes = (5 - ahora.getDay() + 7) % 7;
+
+        proximoDrop.setDate(ahora.getDate() + diasRestantes);
+        proximoDrop.setHours(9, 0, 0, 0);
+
+        if (proximoDrop <= ahora) {
+            proximoDrop.setDate(proximoDrop.getDate() + 7);
+        }
+
+        const diferencia = proximoDrop - ahora;
+
+        const valores = {
+            dias: Math.floor(diferencia / 86400000),
+            horas: Math.floor((diferencia / 3600000) % 24),
+            minutos: Math.floor((diferencia / 60000) % 60),
+            segundos: Math.floor((diferencia / 1000) % 60)
+        };
+
+        // Actualizar todos los contadores en la pagina
+        document.querySelectorAll('.countdown').forEach(contador => {
+
+            Object.entries(valores).forEach(([unidad, valor]) => {
+
+                const elemento = contador.querySelector(
+                    `[data-time="${unidad}"]`
+                );
+
+                if (elemento) {
+                    elemento.textContent = String(valor).padStart(2, '0');
+                }
+
+            });
+
+        });
+    }
+
+    // Esperar a que el HTML esté disponible para empezar la cuenta
+    document.addEventListener('DOMContentLoaded', () => {
+        actualizarContadores();
+        setInterval(actualizarContadores, 1000);
+    });
+
+</script>
 
 @endsection
