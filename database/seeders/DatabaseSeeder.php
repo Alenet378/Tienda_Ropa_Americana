@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             TallaSeeder::class,
             TipoPrendaSeeder::class,
             PrendaSeeder::class,
+            UsuarioSeeder::class,
         ]);
     }
 }

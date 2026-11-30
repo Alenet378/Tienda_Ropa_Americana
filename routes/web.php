@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\PrendaController;
+use App\Http\Controllers\Admin\PrendaController;
 use App\Http\Controllers\Admin\FardoController;
 use App\Http\Controllers\Admin\MarcaController;
 use App\Http\Controllers\Admin\CondicionController;
