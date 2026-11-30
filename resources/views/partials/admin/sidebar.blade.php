@@ -88,6 +88,14 @@
                 Usuarios
             </a>
         </li>
+        <li class="nav-item">
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="btn btn-link text-danger">
+                    Cerrar sesión
+                </button>
+            </form>
+        </li>
     </ul>
 
     <div class="sidebar-footer border-top d-none d-md-flex">
