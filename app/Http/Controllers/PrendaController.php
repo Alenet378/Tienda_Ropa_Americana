@@ -5,6 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Prenda;
 use App\Models\EstadoPrenda;
+use App\Models\Marca;
+use App\Models\TipoPrenda;
+use App\Models\Talla;
+use App\Models\Condicion;
 
 class PrendaController extends Controller
 {
@@ -162,6 +166,76 @@ public function buscar(Request $request)
         ->get();
 
     // Agregar la URL pública de cada imagen
+    $prendas->transform(function ($prenda) {
+        $prenda->imagen_url = $prenda->imagen
+            ? \Illuminate\Support\Facades\Storage::disk('public')->url($prenda->imagen)
+            : null;
+
+        return $prenda;
+    });
+
+    return response()->json($prendas);
+}
+
+// Funcion para mostrar el catalogo de prendas
+public function catalogo()
+{
+    $marcas = Marca::orderBy('nombre')->get();
+    $categorias = TipoPrenda::orderBy('nombre')->get();
+    $tallas = Talla::orderBy('nombre')->get();
+    $condiciones = Condicion::orderBy('nombre')->get();
+
+    return view('modulo2.catalogo', compact(
+        'marcas',
+        'categorias',
+        'tallas',
+        'condiciones'
+    ));
+}
+
+// Funcion para los filtros
+public function filtrarCatalogo(Request $request)
+{
+    $request->validate([
+        'buscar' => 'nullable|string|max:100',
+        'categoria' => 'nullable|integer',
+        'marca' => 'nullable|integer',
+        'talla' => 'nullable|integer',
+        'condicion' => 'nullable|integer',
+    ]);
+
+    $consulta = Prenda::with([
+        'marca',
+        'tipoPrenda',
+        'talla',
+        'condicion',
+        'estado'
+    ])->whereHas('estado', function ($query) {
+        $query->where('nombre', 'Disponible');
+    });
+
+    if ($request->filled('buscar')) {
+        $termino = trim($request->buscar);
+
+        $consulta->where(function ($query) use ($termino) {
+            $query->where('nombre', 'LIKE', "%{$termino}%")
+                ->orWhere('descripcion', 'LIKE', "%{$termino}%");
+        });
+    }
+
+    foreach ([
+        'categoria' => 'tipo_prenda_id',
+        'marca' => 'marca_id',
+        'talla' => 'talla_id',
+        'condicion' => 'condicion_id',
+    ] as $filtro => $columna) {
+        if ($request->filled($filtro)) {
+            $consulta->where($columna, $request->$filtro);
+        }
+    }
+
+    $prendas = $consulta->get();
+
     $prendas->transform(function ($prenda) {
         $prenda->imagen_url = $prenda->imagen
             ? \Illuminate\Support\Facades\Storage::disk('public')->url($prenda->imagen)

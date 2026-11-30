@@ -21,6 +21,15 @@ Route::get('/', function () {
 Route::get('/buscar-prendas', [PrendaController::class, 'buscar'])
     ->name('prendas.buscar');
 
+Route::get('/catalogo-piezas-unicas', [PrendaController::class, 'catalogo'])
+    ->name('prendas.catalogo');
+
+Route::get('/catalogo-prendas', [PrendaController::class, 'filtrarCatalogo'])
+    ->name('prendas.catalogo.filtrar');
+
+
+    
+
     // Rutas de autenticación (solo invitados)
     Route::middleware('guest')->group(function () {
         Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
