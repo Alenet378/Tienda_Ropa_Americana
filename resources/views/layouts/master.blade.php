@@ -97,13 +97,27 @@
                         </li>
                         <!-- /Navbar Search-->
     
-                        <!-- Navbar Login-->
-                        <li class="ms-1 d-none d-lg-inline-block">
-                            <a class="nav-link text-body" href="./login">
-                                Cuenta
-                            </a>
-                        </li>
-                        <!-- /Navbar Login-->
+                        <!-- Navbar Login / Logout-->
+                      @auth
+                          <li class="ms-1 d-flex align-items-center">
+                              <span class="nav-link text-muted small d-none d-md-inline me-1">
+                                  {{ Auth::user()->nombre }}
+                              </span>
+                              <form action="{{ route('logout') }}" method="POST" class="d-inline m-0">
+                                  @csrf
+                                  <button type="submit" class="nav-link text-danger border-0 bg-transparent p-0">
+                                      Cerrar sesión
+                                  </button>
+                              </form>
+                          </li>
+                      @else
+                          <li class="ms-1 d-inline-block">
+                              <a class="nav-link text-body" href="{{ route('login') }}">
+                                  Cuenta
+                              </a>
+                          </li>
+                      @endauth
+                      <!-- /Navbar Login / Logout-->
     
                         <!-- Navbar Cart Icon-->
                         <li class="ms-1 d-inline-block position-relative dropdown-cart">

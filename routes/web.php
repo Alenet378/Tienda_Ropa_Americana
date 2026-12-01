@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\GrupoTallaController;
 use App\Http\Controllers\Admin\TallaController;
 use App\Http\Controllers\Admin\ProveedorController;
 use App\Http\Controllers\Admin\TipoPrendaController;
+use App\Http\Controllers\Auth\RegisterController;
 
 // Ruta default para el home
 Route::get('/', function () {
@@ -35,12 +36,15 @@ Route::get('/catalogo-prendas', [PrendaControllerG::class, 'filtrarCatalogo'])
     Route::middleware('guest')->group(function () {
         Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
         Route::post('/login', [LoginController::class, 'login']);
+
+        Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
+        Route::post('/register', [RegisterController::class, 'register']);
     });
 
-// Cerrar sesión
-Route::post('/logout', [LoginController::class, 'logout'])
-    ->middleware('auth')
-    ->name('logout');
+    // Cerrar sesión
+    Route::post('/logout', [LoginController::class, 'logout'])
+        ->middleware('auth')
+        ->name('logout');
 
 
 

@@ -92,7 +92,7 @@
                 </form>
 
                 <p class="d-block text-center text-muted mb-0">
-                    ¿Cliente nuevo? <a class="text-muted" href="{{ url('/') }}">Volver a la tienda</a>
+                    ¿Cliente nuevo? <a class="text-muted" href="{{ url('/register') }}">Regístrese.</a>
                 </p>
             </div>
         </div>

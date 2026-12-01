@@ -26,6 +26,12 @@ class LoginController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
+            $usuario = Auth::user();
+            if ($usuario->rol && $usuario->rol->nombre === 'Cliente') 
+            {
+                return redirect()->intended('/');
+            }
+
             return redirect()->intended(route('admin.dashboard'));
         }
 
@@ -36,6 +42,12 @@ class LoginController extends Controller
 
     public function logout(Request $request)
     {
+
+        $usuario = Auth::user();
+        // Revoca los tokens activos de Sanctum si el modelo usa HasApiTokens
+        if ($usuario && method_exists($usuario, 'tokens')) {
+            $usuario->tokens()->delete();
+        }
         Auth::logout();
 
         $request->session()->invalidate();
