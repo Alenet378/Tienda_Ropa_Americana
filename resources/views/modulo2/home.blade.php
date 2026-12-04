@@ -6,7 +6,7 @@
 @section('contenido')
 
     <!-- / Top banner -->
-        <section class="vh-75 vh-lg-60 container-fluid rounded overflow-hidden" data-aos="fade-in">
+        <section class="vh-50 vh-lg-50 container-fluid rounded overflow-hidden" data-aos="fade-in">
             <!-- Swiper Info -->
             <div class="swiper-container overflow-hidden rounded h-100 bg-light" data-swiper data-options='{
               "spaceBetween": 0,
@@ -128,10 +128,94 @@
         </section>
         <!--/ Top Banner-->
 
-        <!-- Flecha para indicar que la pagina sigue -->
-        <div class="text-center py-3">
-            <i class="ri-arrow-down-line fs-1 text-black" style="font-size: 3rem !important;"></i>
-        </div>
+        <!-- Seccion de prendas nuevas -->
+         <section class="container py-5">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Nuestras piezas más recientes</h2>
+                <p class="text-muted">Descubre las últimas prendas disponibles en Lorenas Boutique.</p>
+            </div>
+
+            <div class="row g-4">
+                @forelse($prendas as $prenda)
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card border border-transparent position-relative overflow-hidden h-100 transparent">
+
+                            <div class="card-img position-relative">
+                                <div class="card-badges">
+                                    <span class="badge badge-card">
+                                        <span class="f-w-2 f-h-2 bg-success rounded-circle d-block me-1"></span>
+                                        Pieza Única
+                                    </span>
+                                </div>
+
+                                <picture class="position-relative overflow-hidden d-block bg-light">
+                                    @if($prenda->imagen_url)
+                                        <img
+                                            src="{{ $prenda->imagen_url }}"
+                                            alt="{{ $prenda->nombre }}"
+                                            class="w-100 img-fluid position-relative z-index-10"
+                                            style="aspect-ratio: 4 / 5; object-fit: cover;">
+                                    @else
+                                        <div class="d-flex align-items-center justify-content-center bg-light"
+                                            style="aspect-ratio: 4 / 5;">
+                                            <span class="text-muted">Sin imagen</span>
+                                        </div>
+                                    @endif
+                                </picture>
+                            </div>
+
+                            <div class="card-body px-0">
+                                <small class="text-muted d-block">
+                                    {{ $prenda->marca->nombre ?? 'Sin marca' }}
+                                </small>
+
+                                <span class="text-decoration-none d-block fw-bold">
+                                    {{ $prenda->nombre }}
+                                </span>
+
+                                <small class="text-muted d-block">
+                                    {{ $prenda->tipoPrenda->nombre ?? 'Sin categoría' }}
+                                </small>
+
+                                <small class="text-muted d-block">
+                                    Talla: {{ $prenda->talla->nombre ?? 'No especificada' }}
+                                </small>
+
+                                <small class="text-muted d-block">
+                                    {{ $prenda->condicion->nombre ?? 'Sin condición' }}
+                                </small>
+
+                                <p class="mt-2 mb-0 fw-bold">
+                                    L. {{ number_format($prenda->precio, 2) }}
+                                </p>
+
+                                <div class="d-flex gap-2 mt-3">
+                                    <button type="button" class="btn btn-dark flex-fill">
+                                        Ver prenda
+                                    </button>
+
+                                    <button type="button" class="btn btn-success flex-fill">
+                                        <i class="ri-shopping-cart-line me-1"></i>
+                                        Agregar al carrito
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-12 text-center">
+                        <p class="text-muted">No hay prendas disponibles por el momento.</p>
+                    </div>
+                @endforelse
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="{{ route('prendas.catalogo') }}" class="btn btn-dark">
+                    Ver todo el catálogo
+                </a>
+            </div>
+        </section>
+
 
       <!-- Featured Brands-->
         <div class="brand-section container-fluid" data-aos="fade-in">

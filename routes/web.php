@@ -15,15 +15,13 @@ use App\Http\Controllers\Admin\TipoPrendaController;
 use App\Http\Controllers\Auth\RegisterController;
 
 // Ruta default para el home
-Route::get('/', function () {
-    return view('modulo2.home');
-});
+Route::get('/', [PrendaControllerG::class, 'home'])->name('home');
 
 // Ruta para la busqueda de prendas
 Route::get('/buscar-prendas', [PrendaControllerG::class, 'buscar'])
     ->name('prendas.buscar');
 
-Route::get('/catalogo-piezas-unicas', [PrendaControllerG::class, 'catalogo'])
+Route::get('/catalogo', [PrendaControllerG::class, 'catalogo'])
     ->name('prendas.catalogo');
 
 Route::get('/catalogo-prendas', [PrendaControllerG::class, 'filtrarCatalogo'])
