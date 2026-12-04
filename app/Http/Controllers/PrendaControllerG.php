@@ -247,4 +247,36 @@ public function filtrarCatalogo(Request $request)
     return response()->json($prendas);
 }
 
+
+// Mostrar prendas nuevas en home
+public function home()
+{
+    $prendas = Prenda::with([
+        'marca',
+        'tipoPrenda',
+        'talla',
+        'condicion',
+        'estado'
+    ])
+    ->whereHas('estado', function ($query) {
+        $query->where('nombre', 'Disponible');
+    })
+    ->orderByDesc('fecha_ingreso')
+    ->take(4)
+    ->get();
+
+    $prendas->transform(function ($prenda) {
+        $prenda->imagen_url = $prenda->imagen
+            ? \Illuminate\Support\Facades\Storage::disk('public')->url($prenda->imagen)
+            : null;
+
+        return $prenda;
+    });
+
+    return view('modulo2.home', [
+        'prendas' => $prendas,
+        'buscar' => request('buscar')
+    ]);
+}
+
 }

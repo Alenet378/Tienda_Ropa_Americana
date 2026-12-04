@@ -57,7 +57,7 @@
                 <div class="d-flex justify-content-between align-items-center flex-wrap">
     
                     <!-- Logo-->
-                    <a class="navbar-brand fw-bold fs-3 m-0 p-0 flex-shrink-0 order-0" href="./index.html">
+                    <a class="navbar-brand fw-bold fs-3 m-0 p-0 flex-shrink-0 order-0" href="{{ route('home') }}">
                         <div class="d-flex align-items-center">
                             <img src="{{ asset('Lorenas.png') }}" alt="Logo lorenas" class="img-fluid" style="height: 75px; width: auto; object-fit: contain;">
                         </div>
@@ -74,49 +74,9 @@
                                 aria-label="Toggle navigation"><i class="ri-menu-line ri-lg me-1"></i> Menu</span>
                         </li>
                         <!-- /Mobile Nav Toggler-->
-    
-                        <!-- Navbar Search-->
-                        <li class="d-none d-sm-block">
-                            <span class="nav-link text-body search-trigger cursor-pointer">Buscar</span>
-    
-                            <!-- Search navbar overlay-->
-                            <div class="navbar-search d-none">
-                                <div class="input-group mb-3 h-100">
-                                    <span class="input-group-text px-4 bg-transparent border-0"><i
-                                            class="ri-search-line ri-lg"></i></span>
-                                    <input type="text" class="form-control text-body bg-transparent border-0"
-                                        placeholder="Enter your search terms...">
-                                    <span
-                                        class="input-group-text px-4 cursor-pointer disable-child-pointer close-search bg-transparent border-0"><i
-                                            class="ri-close-circle-line ri-lg"></i></span>
-                                </div>
-                            </div>
-                            <div class="search-overlay"></div>
-                            <!-- / Search navbar overlay-->
-    
-                        </li>
-                        <!-- /Navbar Search-->
-    
+                         
                         <!-- Navbar Login / Logout-->
-                      @auth
-                          <li class="ms-1 d-flex align-items-center">
-                              <span class="nav-link text-muted small d-none d-md-inline me-1">
-                                  {{ Auth::user()->nombre }}
-                              </span>
-                              <form action="{{ route('logout') }}" method="POST" class="d-inline m-0">
-                                  @csrf
-                                  <button type="submit" class="nav-link text-danger border-0 bg-transparent p-0">
-                                      Cerrar sesión
-                                  </button>
-                              </form>
-                          </li>
-                      @else
-                          <li class="ms-1 d-inline-block">
-                              <a class="nav-link text-body" href="{{ route('login') }}">
-                                  Cuenta
-                              </a>
-                          </li>
-                      @endauth
+                      
                       <!-- /Navbar Login / Logout-->
     
                         <!-- Navbar Cart Icon-->
@@ -172,48 +132,74 @@
                         <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                             
                             <li class="nav-item">
-                                <a class="nav-link" href="./category.html" role="button">
-                                  Lo más Nuevo...
+                                <a class="nav-link" href="{{ route('prendas.catalogo') }}" role="button">
+                                  Catálogo
                                 </a>
                               </li>
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                  Categorias
-                                </a>
-                                <ul class="dropdown-menu">
-                                  <li><a class="dropdown-item" href="./category.html">Ropa de temporada</a></li>
-                                  <li><a class="dropdown-item" href="./category.html">Marcas Mundiales</a></li>
-                                  <li><a class="dropdown-item" href="./category.html">Ropa de oficina</a></li>
-                                  <li><a class="dropdown-item" href="./category.html">Accesorios</a></li>
-                                  <li><a class="dropdown-item" href="./category.html">Zapatos</a></li>
-                                </ul>
-                              </li>
-                              <li class="nav-item">
-                                <a class="nav-link" href="./category.html" role="button">
-                                  Caballeros
-                                </a>
-                              </li>
-                              <li class="nav-item">
-                                <a class="nav-link" href="./category.html" role="button">
-                                  Ofertas
-                                </a>
-                              </li>
-                              <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                  Paginas
-                                </a>
-                                <ul class="dropdown-menu">
-                                  <li><a class="dropdown-item" href="./index.html">Inicio</a></li>
-                                  <li><a class="dropdown-item" href="./category.html">Categorias</a></li>
-                                  <li><a class="dropdown-item" href="./product.html">Productos</a></li>
-                                  <li><a class="dropdown-item" href="./cart.html">Carrrito</a></li>
-                                  <li><a class="dropdown-item" href="./checkout.html">Pagos</a></li>
-                                  <li><a class="dropdown-item" href="./login.html">Iniciar Sesion</a></li>
-                                  <li><a class="dropdown-item" href="./register.html">Registrarme</a></li>
-                                  <li><a class="dropdown-item" href="./forgotten-password.html">¿Olvidaste tu constraseña?</a></li>
-                                </ul>
-                              </li>
-                          </ul>                    <!-- / Menu-->
+                              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Inventario
+                              </a>
+                              <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="./category.html">Registro De Fardos</a></li>
+                                <li><a class="dropdown-item" href="./category.html">Clasificación Rápida De Prendas</a></li>
+                                <li><a class="dropdown-item" href="./category.html">Monitor De Inventario</a></li>
+                              </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Facturación
+                              </a>
+                              <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="./category.html">Emisión De Factura</a></li>
+                                <li><a class="dropdown-item" href="./category.html">Vista De Impresión Y Descarga</a></li>
+                                <li><a class="dropdown-item" href="./category.html">Historial Fiscal</a></li>
+                              </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Dashboard
+                              </a>
+                              <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="./category.html">Dashboard Administrativo</a></li>
+                                <li><a class="dropdown-item" href="./category.html">Reporte De Rendimiento</a></li>
+                              </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Cuenta
+                              </a>
+                              <ul class="dropdown-menu">
+                                @auth
+                                
+                                <li>
+                                  <span class="dropdown-item text-muted ">
+                                            {{ Auth::user()->nombre }}
+                                        </span>
+                                </li>
+                                <li><a class="dropdown-item" href="./category.html">Mi Perfil</a></li>
+                                <li class="ms-1 d-flex align-items-center">
+                                    
+                                    <form action="{{ route('logout') }}" method="POST" class="d-inline m-0">
+                                        @csrf
+                                        <button type="submit" class=" dropdown-item nav-link text-danger border-0 bg-transparent p-0">
+                                            Cerrar sesión
+                                        </button>
+                                    </form>
+                                </li>
+                                
+                                @else
+                                    <li><a class="dropdown-item" href="{{ route('login') }}">Inicar Sesión</a></li>
+                                @endauth
+                                
+                                
+                                <li><a class="dropdown-item" href="./category.html">Administración De Usuarios</a></li>
+                              </ul>
+                            </li>
+                              
+                          
+                          </ul>                   
+                           <!-- / Menu-->
     
                     </div>
                     <!-- / Main Navigation-->
