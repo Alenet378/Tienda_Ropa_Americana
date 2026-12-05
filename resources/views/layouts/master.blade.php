@@ -123,84 +123,103 @@
     
                     </ul>
                     <!-- Navbar Icons-->                
-    
+
                     <!-- Main Navigation-->
                     <div class="flex-shrink-0 collapse navbar-collapse navbar-collapse-light w-auto flex-grow-1 order-2 order-lg-1"
                         id="navbarNavDropdown">
-    
+
                         <!-- Menu-->
                         <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-                            
+
+                            <!-- Visible para TODOS (visitantes, clientes, empleados y admin) -->
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('prendas.catalogo') }}" role="button">
-                                  Catálogo
+                                    Catálogo
                                 </a>
-                              </li>
-                            <li class="nav-item dropdown">
-                              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Inventario
-                              </a>
-                              <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="./category.html">Registro De Fardos</a></li>
-                                <li><a class="dropdown-item" href="./category.html">Clasificación Rápida De Prendas</a></li>
-                                <li><a class="dropdown-item" href="./category.html">Monitor De Inventario</a></li>
-                              </ul>
                             </li>
+
+                            <!-- Módulos operativos: SOLO Administrador y Empleado -->
+                            @auth
+                                @if (in_array(Auth::user()->rol_id, [\App\Models\Usuario::ROL_ADMIN, \App\Models\Usuario::ROL_EMPLEADO]))
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            Inventario
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="./category.html">Registro De Fardos</a></li>
+                                            <li><a class="dropdown-item" href="./category.html">Clasificación Rápida De Prendas</a></li>
+                                            <li><a class="dropdown-item" href="./category.html">Monitor De Inventario</a></li>
+                                        </ul>
+                                    </li>
+
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            Facturación
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="./category.html">Emisión De Factura</a></li>
+                                            <li><a class="dropdown-item" href="./category.html">Vista De Impresión Y Descarga</a></li>
+                                            <li><a class="dropdown-item" href="./category.html">Historial Fiscal</a></li>
+                                        </ul>
+                                    </li>
+
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            Dashboard
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">Dashboard Administrativo</a></li>
+                                            <li><a class="dropdown-item" href="./category.html">Reporte De Rendimiento</a></li>
+                                        </ul>
+                                    </li>
+                                @endif
+                            @endauth
+
+                            <!-- Menú de Cuenta -->
                             <li class="nav-item dropdown">
-                              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Facturación
-                              </a>
-                              <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="./category.html">Emisión De Factura</a></li>
-                                <li><a class="dropdown-item" href="./category.html">Vista De Impresión Y Descarga</a></li>
-                                <li><a class="dropdown-item" href="./category.html">Historial Fiscal</a></li>
-                              </ul>
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    @auth
+                                        {{ Auth::user()->nombre }}
+                                    @else
+                                        Cuenta
+                                    @endauth
+                                </a>
+                                <ul class="dropdown-menu">
+                                    @auth
+                                        <li>
+                                            
+                                        </li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <a class="dropdown-item" href="{{ route('profile.edit') }}">Mi Perfil</a>
+                                        </li>
+
+                                        <!-- SOLO Administrador (1) -->
+                                        @if (Auth::user()->rol_id === \App\Models\Usuario::ROL_ADMIN)
+                                            <li>
+                                                <a class="dropdown-item" href="{{ route('admin.usuarios.index') }}">Administración De Usuarios</a>
+                                            </li>
+                                        @endif
+
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <form action="{{ route('logout') }}" method="POST" class="m-0">
+                                                @csrf
+                                                <button type="submit" class="dropdown-item text-danger">
+                                                    Cerrar sesión
+                                                </button>
+                                            </form>
+                                        </li>
+                                    @else
+                                        <li><a class="dropdown-item" href="{{ route('login') }}">Iniciar Sesión</a></li>
+                                        <li><a class="dropdown-item" href="{{ route('register') }}">Registrarse</a></li>
+                                    @endauth
+                                </ul>
                             </li>
-                            <li class="nav-item dropdown">
-                              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Dashboard
-                              </a>
-                              <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="./category.html">Dashboard Administrativo</a></li>
-                                <li><a class="dropdown-item" href="./category.html">Reporte De Rendimiento</a></li>
-                              </ul>
-                            </li>
-                            <li class="nav-item dropdown">
-                              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Cuenta
-                              </a>
-                              <ul class="dropdown-menu">
-                                @auth
-                                
-                                <li>
-                                  <span class="dropdown-item text-muted ">
-                                            {{ Auth::user()->nombre }}
-                                        </span>
-                                </li>
-                                <li><a class="dropdown-item" href="./category.html">Mi Perfil</a></li>
-                                <li class="ms-1 d-flex align-items-center">
-                                    
-                                    <form action="{{ route('logout') }}" method="POST" class="d-inline m-0">
-                                        @csrf
-                                        <button type="submit" class=" dropdown-item nav-link text-danger border-0 bg-transparent p-0">
-                                            Cerrar sesión
-                                        </button>
-                                    </form>
-                                </li>
-                                
-                                @else
-                                    <li><a class="dropdown-item" href="{{ route('login') }}">Inicar Sesión</a></li>
-                                @endauth
-                                
-                                
-                                <li><a class="dropdown-item" href="./category.html">Administración De Usuarios</a></li>
-                              </ul>
-                            </li>
-                              
-                          
-                          </ul>                   
-                           <!-- / Menu-->
-    
+
+                        </ul>
+                        <!-- / Menu-->
+
                     </div>
                     <!-- / Main Navigation-->
     

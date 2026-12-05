@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Usuario;
 
 class LoginController extends Controller
 {
@@ -27,12 +28,12 @@ class LoginController extends Controller
             $request->session()->regenerate();
 
             $usuario = Auth::user();
-            if ($usuario->rol && $usuario->rol->nombre === 'Cliente') 
+           if (in_array($usuario->rol_id, [Usuario::ROL_ADMIN, Usuario::ROL_EMPLEADO])) 
             {
-                return redirect()->intended('/');
+                return redirect()->intended(route('admin.dashboard'));
             }
 
-            return redirect()->intended(route('admin.dashboard'));
+            return redirect()->intended(route('home'));
         }
 
         return back()->withErrors([

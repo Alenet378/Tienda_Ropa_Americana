@@ -10,6 +10,12 @@ class Usuario extends Authenticatable
     // Nombre de la tabTabla que usa este modelo
     protected $table = 'usuarios';
 
+        
+    // Roles del sistema
+    public const ROL_ADMIN    = 1;
+    public const ROL_CLIENTE  = 2;
+    public const ROL_EMPLEADO = 3;
+    
     protected $fillable = ['rol_id', 'nombre', 'correo', 'password', 'activo'];
 
     // Escondemos las columnas de la contraseña y el recordar sesion

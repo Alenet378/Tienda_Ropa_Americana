@@ -128,6 +128,78 @@
                         @enderror
                     </div>
 
+                    <!-- Medidas del cliente (Opcional) -->
+                    <div class="border rounded p-3 mb-3 bg-light">
+                        <p class="form-label fw-bold mb-1">
+                            Medidas corporales <span class="text-muted fw-normal small">(Opcional - en cm)</span>
+                        </p>
+                        <p class="text-muted small mb-3">
+                            Ayúdanos a recomendarte prendas de tu talla exacta. Puedes llenar esto después.
+                        </p>
+
+                        <div class="row g-2">
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small" for="register-hombro">Hombro</label>
+                                <input type="number"
+                                    step="0.01"
+                                    min="0"
+                                    name="hombro"
+                                    value="{{ old('hombro') }}"
+                                    class="form-control form-control-sm @error('hombro') is-invalid @enderror"
+                                    id="register-hombro"
+                                    placeholder="cm">
+                                @error('hombro')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small" for="register-pecho">Pecho</label>
+                                <input type="number"
+                                    step="0.01"
+                                    min="0"
+                                    name="pecho"
+                                    value="{{ old('pecho') }}"
+                                    class="form-control form-control-sm @error('pecho') is-invalid @enderror"
+                                    id="register-pecho"
+                                    placeholder="cm">
+                                @error('pecho')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small" for="register-cintura">Cintura</label>
+                                <input type="number"
+                                    step="0.01"
+                                    min="0"
+                                    name="cintura"
+                                    value="{{ old('cintura') }}"
+                                    class="form-control form-control-sm @error('cintura') is-invalid @enderror"
+                                    id="register-cintura"
+                                    placeholder="cm">
+                                @error('cintura')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small" for="register-largo">Largo</label>
+                                <input type="number"
+                                    step="0.01"
+                                    min="0"
+                                    name="largo"
+                                    value="{{ old('largo') }}"
+                                    class="form-control form-control-sm @error('largo') is-invalid @enderror"
+                                    id="register-largo"
+                                    placeholder="cm">
+                                @error('largo')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Contraseña -->
                     <div class="form-group mb-3">
                         <label for="register-password" class="form-label">Contraseña</label>
