@@ -280,6 +280,7 @@ public function home()
 }
 
 // Funcion para listar prendas en la pagina detalles
+
 public function detalle(Prenda $prenda)
 {
     $prenda->load([
@@ -290,8 +291,9 @@ public function detalle(Prenda $prenda)
         'estado'
     ]);
 
-    abort_if(
-        $prenda->estado->nombre !== 'Disponible',
+    abort_unless(
+        $prenda->estado &&
+        $prenda->estado->nombre === 'Disponible',
         404
     );
 
@@ -303,13 +305,16 @@ public function detalle(Prenda $prenda)
         'marca',
         'tipoPrenda',
         'talla',
-        'condicion'
+        'condicion',
+        'estado'
     ])
-    ->where('tipo_prenda_id', $prenda->tipo_prenda_id)
-    ->where('estado_id', 3)
-    ->where('id', '!=', $prenda->id)
-    ->latest('fecha_ingreso')
-    ->get();
+        ->where('tipo_prenda_id', $prenda->tipo_prenda_id)
+        ->where('id', '!=', $prenda->id)
+        ->whereHas('estado', function ($query) {
+            $query->where('nombre', 'Disponible');
+        })
+        ->latest('fecha_ingreso')
+        ->get();
 
     $relacionadas->transform(function ($item) {
         $item->imagen_url = $item->imagen
@@ -324,5 +329,8 @@ public function detalle(Prenda $prenda)
         'relacionadas'
     ));
 }
+
+
+
 
 }
