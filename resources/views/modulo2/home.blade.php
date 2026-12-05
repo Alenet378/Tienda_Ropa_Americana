@@ -189,15 +189,17 @@
                                     L. {{ number_format($prenda->precio, 2) }}
                                 </p>
 
-                                <div class="d-flex gap-2 mt-3">
-                                    <button type="button" class="btn btn-dark flex-fill">
+                                <div class="d-flex flex-column align-items-start gap-2 mt-3">
+                                    <a href="{{ route('prendas.detalle', ['prenda' => $prenda->id]) }}"
+                                    class="btn btn-psuedo align-self-start">
                                         Ver prenda
-                                    </button>
-
-                                    <button type="button" class="btn btn-success flex-fill">
+                                    </a>
+                                    <button type="button"
+                                            class="btn btn-psuedo align-self-start text-success">
                                         <i class="ri-shopping-cart-line me-1"></i>
                                         Agregar al carrito
                                     </button>
+
                                 </div>
                             </div>
                         </div>
@@ -585,9 +587,23 @@ function mostrarPrendas(prendas, resultados) {
         precio.className = 'fw-bold mb-3';
         precio.textContent = `L. ${prenda.precio}`;
 
-        const boton = document.createElement('span');
-        boton.className = 'btn btn-psuedo align-self-start';
-        boton.textContent = 'Ver prenda';
+        const urlDetalle = @json(route('prendas.detalle', ['prenda' => '__ID__']));
+        const botones = document.createElement('div');
+        botones.innerHTML = `
+            <div class="d-flex flex-column align-items-start gap-2 mt-3">
+
+                <a href="${urlDetalle.replace('__ID__', encodeURIComponent(prenda.id))}"
+                class="btn btn-psuedo align-self-start">
+                    Ver prenda
+                </a>
+
+                <button type="button" class="btn btn-psuedo align-self-start text-success">
+                    <i class="ri-shopping-cart-line me-1"></i>
+                    Agregar al carrito
+                </button>
+
+            </div>
+        `;
 
         // Construir tarjeta
         contenido.append(
@@ -597,7 +613,7 @@ function mostrarPrendas(prendas, resultados) {
             categoria,
             descripcion,
             precio,
-            boton
+            botones
         );
 
         columna.appendChild(contenido);

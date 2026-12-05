@@ -279,4 +279,50 @@ public function home()
     ]);
 }
 
+// Funcion para listar prendas en la pagina detalles
+public function detalle(Prenda $prenda)
+{
+    $prenda->load([
+        'marca',
+        'tipoPrenda',
+        'talla',
+        'condicion',
+        'estado'
+    ]);
+
+    abort_if(
+        $prenda->estado->nombre !== 'Disponible',
+        404
+    );
+
+    $prenda->imagen_url = $prenda->imagen
+        ? \Illuminate\Support\Facades\Storage::disk('public')->url($prenda->imagen)
+        : null;
+
+    $relacionadas = Prenda::with([
+        'marca',
+        'tipoPrenda',
+        'talla',
+        'condicion'
+    ])
+    ->where('tipo_prenda_id', $prenda->tipo_prenda_id)
+    ->where('estado_id', 3)
+    ->where('id', '!=', $prenda->id)
+    ->latest('fecha_ingreso')
+    ->get();
+
+    $relacionadas->transform(function ($item) {
+        $item->imagen_url = $item->imagen
+            ? \Illuminate\Support\Facades\Storage::disk('public')->url($item->imagen)
+            : null;
+
+        return $item;
+    });
+
+    return view('modulo2.detalle', compact(
+        'prenda',
+        'relacionadas'
+    ));
+}
+
 }

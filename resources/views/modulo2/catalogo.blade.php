@@ -219,7 +219,7 @@ function mostrarPrendasCatalogo(prendas) {
         marca.textContent = prenda.marca?.nombre ?? 'Sin marca';
 
         const nombre = document.createElement('a');
-        nombre.className = 'text-decoration-none link-cover d-block fw-bold';
+        nombre.className = 'text-decoration-none d-block fw-bold';
         nombre.textContent = prenda.nombre;
 
         const categoria = document.createElement('small');
@@ -242,16 +242,22 @@ function mostrarPrendasCatalogo(prendas) {
         precio.className = 'mt-2 mb-0 small fw-bold';
         precio.textContent = `L. ${prenda.precio}`;
 
+        const urlDetalle = @json(route('prendas.detalle', ['prenda' => '__ID__']));
         const botones = document.createElement('div');
-        botones.className = 'd-flex gap-2 mt-3';
         botones.innerHTML = `
-            <button class="btn btn-dark flex-fill" style="width: 50%;">
-                Ver prenda
-            </button>
-            <button class="btn btn-success flex-fill" style="width: 50%;">
-                <i class="ri-shopping-cart-line me-1"></i>
-                Agregar al carrito
-            </button>
+            <div class="d-flex flex-column align-items-start gap-2 mt-3">
+
+                <a href="${urlDetalle.replace('__ID__', encodeURIComponent(prenda.id))}"
+                class="btn btn-psuedo align-self-start">
+                    Ver prenda
+                </a>
+
+                <button type="button" class="btn btn-psuedo align-self-start text-success">
+                    <i class="ri-shopping-cart-line me-1"></i>
+                    Agregar al carrito
+                </button>
+
+            </div>
         `;
 
 
