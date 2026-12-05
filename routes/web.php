@@ -28,6 +28,9 @@ Route::get('/catalogo', [PrendaControllerG::class, 'catalogo'])
 
 Route::get('/catalogo-prendas', [PrendaControllerG::class, 'filtrarCatalogo'])
     ->name('prendas.catalogo.filtrar');
+// Ruta de detalles de prendas
+Route::get('/prenda/{prenda}', [PrendaControllerG::class, 'detalle'])
+    ->name('prendas.detalle');
 
 
 
