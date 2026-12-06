@@ -317,6 +317,7 @@
                                         <th>Destino de Envío</th>
                                         <th>Estado</th>
                                         <th class="text-end">Total</th>
+                                        <th class="text-end">Factura</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -354,6 +355,15 @@
                                             <td class="text-end fw-bold">
                                                 L {{ number_format($orden->total, 2) }}
                                             </td>
+                                            <td class="text-end">
+                                                @if ($orden->factura)
+                                                 <a href="{{ route('cliente.facturas.imprimir', $orden->factura) }}"target="_blank" class="btn btn-outline-dark btn-sm">
+                                                     Ver factura
+                                                    </a>
+                                                @else
+                                                    <span class="text-muted small">—</span>
+                                                @endif
+                                            </td>   
                                         </tr>
                                     @endforeach
                                 </tbody>

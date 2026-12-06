@@ -17,6 +17,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\UsuarioController;
 use App\Http\Controllers\Admin\OrdenController as AdminOrdenController;
 use App\Http\Controllers\Admin\FacturaController as AdminFacturaController;
+use App\Http\Controllers\FacturaClienteController;
 
 // Ruta default para el home
 Route::get('/', [PrendaControllerG::class, 'home'])->name('home');
@@ -52,6 +53,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/perfil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/perfil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/mis-facturas/{factura}', [FacturaClienteController::class, 'imprimir'])->name('cliente.facturas.imprimir');
 });
 
 
@@ -124,7 +126,9 @@ Route::middleware(['auth', 'role:1,3'])->group(function () {
     // Facturas (solo lectura)
     Route::get('/admin/facturas', [AdminFacturaController::class, 'index'])->name('admin.facturas.index');
     Route::get('/admin/facturas/{factura}', [AdminFacturaController::class, 'show'])->name('admin.facturas.show');
-
+    Route::get('/admin/facturas/{factura}/imprimir', [AdminFacturaController::class, 'imprimir'])->name('admin.facturas.imprimir');
+    
+    
     // Rutas exclusivas de Administrador (SOLO Admin = 1)
     Route::middleware('role:1')->group(function () {
         // Aquí pondremos las rutas de /admin/usuarios (Pantalla 1.3)

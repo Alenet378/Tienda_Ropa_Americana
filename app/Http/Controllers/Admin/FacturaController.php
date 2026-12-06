@@ -22,4 +22,15 @@ class FacturaController extends Controller
             $factura->load(['detalles.prenda', 'cai', 'orden'])
         );
     }
+
+    public function imprimir(Factura $factura)
+    {
+        $factura->load(['detalles', 'cai', 'orden']);
+
+        return view('facturas.imprimir', [
+            'factura' => $factura,
+            'volver' => route('admin.facturas.index'),
+        ]);
+    }
+
 }
