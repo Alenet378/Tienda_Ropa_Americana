@@ -29,22 +29,29 @@ class CarritoItemController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-        $request->validate([
-            'prenda_id' => 'required|integer',
-        ]);
+{
+    $request->validate([
+        'prenda_id' => 'required|integer',
+    ]);
 
-        $usuario = Auth::user();
-        $clienteId = $usuario?->cliente?->id;
+    $usuario = Auth::user();
+    $clienteId = $usuario?->cliente?->id;
 
-        if (!$clienteId) {
-            return response()->json([
-                'message' => 'El usuario no tiene un perfil de cliente asociado.',
-            ], 422);
-        }
+    if (!$clienteId) {
+        return response()->json([
+            'message' => 'El usuario no tiene un perfil de cliente asociado.',
+        ], 422);
+    }
 
-        $prenda = Prenda::findOrFail($request->prenda_id);
+    $prenda = Prenda::with('estado')->findOrFail($request->prenda_id);
 
+    if ($prenda->estado->nombre !== 'Disponible') {
+        return response()->json([
+            'message' => 'Esta prenda ya no está disponible.',
+        ], 409);
+    }
+
+    try {
         return DB::transaction(function () use ($clienteId, $prenda) {
             $carrito = Carrito::firstOrCreate(
                 ['cliente_id' => $clienteId],
@@ -93,7 +100,17 @@ class CarritoItemController extends Controller
                 'total'    => number_format($total, 2, '.', ''),
             ], 201);
         });
+    } catch (QueryException $e) {
+        // Código 23000 = violación de unicidad: otro cliente reservó la prenda a la vez
+        if ($e->getCode() === '23000') {
+            return response()->json([
+                'message' => 'Esta prenda acaba de ser reservada por otro cliente.',
+            ], 409);
+        }
+
+        throw $e;   // cualquier otro error de base de datos no se esconde
     }
+}
 
     /**
      * Display the specified resource.
@@ -105,9 +122,9 @@ class CarritoItemController extends Controller
 
         if (!$clienteId) {
             return response()->json([
-                'items'    => [],
+                'items' => [],
                 'cantidad' => 0,
-                'total'    => '0.00',
+                'total' => '0.00',
             ]);
         }
 
@@ -115,9 +132,9 @@ class CarritoItemController extends Controller
 
         if (!$carrito) {
             return response()->json([
-                'items'    => [],
+                'items' => [],
                 'cantidad' => 0,
-                'total'    => '0.00',
+                'total' => '0.00',
             ]);
         }
 
@@ -126,12 +143,12 @@ class CarritoItemController extends Controller
             ->with('prenda')
             ->get();
 
-        $total = $itemsActivos->sum(fn ($i) => (float) ($i->prenda?->precio ?? 0));
+        $total = $itemsActivos->sum(fn($i) => (float) ($i->prenda?->precio ?? 0));
 
         return response()->json([
-            'items'    => $itemsActivos,
+            'items' => $itemsActivos,
             'cantidad' => $itemsActivos->count(),
-            'total'    => number_format($total, 2, '.', ''),
+            'total' => number_format($total, 2, '.', ''),
         ]);
     }
 
@@ -151,13 +168,13 @@ class CarritoItemController extends Controller
         $request->validate([
             'orden_id' => 'required|integer',
             'prenda_id' => 'required|integer',
-            'precio' => 'nullable|numeric',  
+            'precio' => 'nullable|numeric',
         ]);
 
         $carritoitem->update($request->all());
         return redirect()->route('carritoitem.index')->with('success', '¡Carrito actualizado correctamente en el sistema!');
     }
-    
+
     /**
      * Remove the specified resource from storage.
      */
@@ -181,14 +198,14 @@ class CarritoItemController extends Controller
             ->with('prenda')
             ->get();
 
-        $total = $itemsActivos->sum(fn ($i) => (float) ($i->prenda?->precio ?? 0));
+        $total = $itemsActivos->sum(fn($i) => (float) ($i->prenda?->precio ?? 0));
 
         return response()->json([
-            'ok'        => true,
+            'ok' => true,
             'prenda_id' => $prendaId,
-            'items'     => $itemsActivos,
-            'cantidad'  => $itemsActivos->count(),
-            'total'     => number_format($total, 2, '.', ''),
+            'items' => $itemsActivos,
+            'cantidad' => $itemsActivos->count(),
+            'total' => number_format($total, 2, '.', ''),
         ]);
     }
 }
