@@ -389,13 +389,11 @@
                 <div>
                     <ul class="list-unstyled">
                         <li class="d-inline-block me-1"><a class="text-decoration-none text-dark-hover transition-all"
-                                href="#"><i class="ri-instagram-fill"></i></a></li>
+                                href="https://www.instagram.com/lorenasboutiquecontacto/"><i class="ri-instagram-fill fs-1"></i></a></li>
                         <li class="d-inline-block me-1"><a class="text-decoration-none text-dark-hover transition-all"
-                                href="#"><i class="ri-facebook-fill"></i></a></li>
+                                href="https://www.facebook.com/profile.php?id=61597065878071"><i class="ri-facebook-fill fs-1"></i></a></li>
                         <li class="d-inline-block me-1"><a class="text-decoration-none text-dark-hover transition-all"
-                                href="#"><i class="ri-twitter-fill"></i></a></li>
-                        <li class="d-inline-block me-1"><a class="text-decoration-none text-dark-hover transition-all"
-                                href="#"><i class="ri-snapchat-fill"></i></a></li>
+                                href="https://x.com/LoreBoutCont"><i class="ri-twitter-fill fs-1"></i></a></li>
                     </ul>
                 </div>
                 <div class="d-flex align-items-center justify-content-end flex-column flex-lg-row">

@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            RolSeeder::class,
             GrupoTallaSeeder::class,
             EstadoPrendaSeeder::class,
             MarcaSeeder::class,
@@ -22,7 +23,11 @@ class DatabaseSeeder extends Seeder
             TallaSeeder::class,
             TipoPrendaSeeder::class,
             PrendaSeeder::class,
-            UsuarioSeeder::class,
+            CostoPrendaSeeder::class,
+            UsuarioSeeder::class,  
+            CaiSeeder::class,
+            OrdenSeeder::class,
+            FacturaSeeder::class,
         ]);
     }
 }

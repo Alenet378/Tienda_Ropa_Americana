@@ -17,6 +17,9 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CarritoController;
 use App\Http\Controllers\Admin\UsuarioController;
+use App\Http\Controllers\Admin\OrdenController as AdminOrdenController;
+use App\Http\Controllers\Admin\FacturaController as AdminFacturaController;
+use App\Http\Controllers\FacturaClienteController;
 
 // Ruta default para el home
 Route::get('/', [PrendaControllerG::class, 'home'])->name('home');
@@ -58,6 +61,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
     Route::get('/perfil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/perfil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/mis-facturas/{factura}', [FacturaClienteController::class, 'imprimir'])->name('cliente.facturas.imprimir');
 });
 
 Route::middleware('auth')->group(function () {
@@ -66,12 +70,12 @@ Route::middleware('auth')->group(function () {
 
 
 // Rutas exclusivas de Administrador (SOLO Admin = 1)
-    Route::middleware('role:1')->group(function () {
-        Route::get('/admin/usuarios', [UsuarioController::class, 'index'])->name('admin.usuarios.index');
-        Route::post('/admin/usuarios', [UsuarioController::class, 'store'])->name('admin.usuarios.store');
-        Route::put('/admin/usuarios/{usuario}', [UsuarioController::class, 'update'])->name('admin.usuarios.update');
-        Route::patch('/admin/usuarios/{usuario}/toggle-activo', [UsuarioController::class, 'toggleActivo'])->name('admin.usuarios.toggle');
-    });
+Route::middleware('role:1')->group(function () {
+    Route::get('/admin/usuarios', [UsuarioController::class, 'index'])->name('admin.usuarios.index');
+    Route::post('/admin/usuarios', [UsuarioController::class, 'store'])->name('admin.usuarios.store');
+    Route::put('/admin/usuarios/{usuario}', [UsuarioController::class, 'update'])->name('admin.usuarios.update');
+    Route::patch('/admin/usuarios/{usuario}/toggle-activo', [UsuarioController::class, 'toggleActivo'])->name('admin.usuarios.toggle');
+});
 
 
 
@@ -79,20 +83,17 @@ Route::middleware('auth')->group(function () {
 // Rutas protegidas del panel administrativo (SOLO Admin = 1 y Empleado = 3)
 Route::middleware(['auth', 'role:1,3'])->group(function () {
     Route::get('/admin', [DashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/dashboard/rentabilidad', [DashboardController::class, 'rentabilidad'])->name('admin.dashboard.rentabilidad');
 
     // Crud de Prendas
     Route::get('/admin/prendas', [PrendaController::class, 'index'])->name('admin.prendas.index');
-    Route::get('/admin/prendas/crear', [PrendaController::class, 'create'])->name('admin.prendas.create');
     Route::post('/admin/prendas', [PrendaController::class, 'store'])->name('admin.prendas.store');
-    Route::get('/admin/prendas/{prenda}/editar', [PrendaController::class, 'edit'])->name('admin.prendas.edit');
     Route::put('/admin/prendas/{prenda}', [PrendaController::class, 'update'])->name('admin.prendas.update');
     Route::delete('/admin/prendas/{prenda}', [PrendaController::class, 'destroy'])->name('admin.prendas.destroy');
 
     // Crud de Fardos
     Route::get('/admin/fardos', [FardoController::class, 'index'])->name('admin.fardos.index');
-    Route::get('/admin/fardos/crear', [FardoController::class, 'create'])->name('admin.fardos.create');
     Route::post('/admin/fardos', [FardoController::class, 'store'])->name('admin.fardos.store');
-    Route::get('/admin/fardos/{fardo}/editar', [FardoController::class, 'edit'])->name('admin.fardos.edit');
     Route::put('/admin/fardos/{fardo}', [FardoController::class, 'update'])->name('admin.fardos.update');
     Route::delete('/admin/fardos/{fardo}', [FardoController::class, 'destroy'])->name('admin.fardos.destroy');
 
@@ -132,6 +133,16 @@ Route::middleware(['auth', 'role:1,3'])->group(function () {
     Route::put('/admin/tallas/{talla}', [TallaController::class, 'update'])->name('admin.tallas.update');
     Route::delete('/admin/tallas/{talla}', [TallaController::class, 'destroy'])->name('admin.tallas.destroy');
 
+    // Órdenes (solo lectura)
+    Route::get('/admin/ordenes', [AdminOrdenController::class, 'index'])->name('admin.ordenes.index');
+    Route::get('/admin/ordenes/{orden}', [AdminOrdenController::class, 'show'])->name('admin.ordenes.show');
+
+    // Facturas (solo lectura)
+    Route::get('/admin/facturas', [AdminFacturaController::class, 'index'])->name('admin.facturas.index');
+    Route::get('/admin/facturas/{factura}', [AdminFacturaController::class, 'show'])->name('admin.facturas.show');
+    Route::get('/admin/facturas/{factura}/imprimir', [AdminFacturaController::class, 'imprimir'])->name('admin.facturas.imprimir');
+    
+    
     // Rutas exclusivas de Administrador (SOLO Admin = 1)
     Route::middleware('role:1')->group(function () {
         // Aquí pondremos las rutas de /admin/usuarios (Pantalla 1.3)
