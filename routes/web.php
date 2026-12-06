@@ -20,6 +20,7 @@ use App\Http\Controllers\Admin\UsuarioController;
 use App\Http\Controllers\Admin\OrdenController as AdminOrdenController;
 use App\Http\Controllers\Admin\FacturaController as AdminFacturaController;
 use App\Http\Controllers\FacturaClienteController;
+use App\Http\Controllers\CheckoutController;
 
 // Ruta default para el home
 Route::get('/', [PrendaControllerG::class, 'home'])->name('home');
@@ -40,11 +41,13 @@ Route::get('/prenda/{prenda}', [PrendaControllerG::class, 'detalle'])
 
 
 
-Route::middleware('auth')->group(function(){
+Route::middleware('auth')->group(function () {
     Route::get('/cart', [CarritoController::class, 'show'])->name('cart');
     Route::post('/carrito/items', [CarritoItemController::class, 'store'])->name('carrito.items.store');
     Route::get('/carrito/show', [CarritoItemController::class, 'show'])->name('carrito.show');
     Route::delete('/carrito/items/{carritoItem}', [CarritoItemController::class, 'destroy'])->name('carrito.items.destroy');
+    Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 });
 
 // Rutas de autenticación (solo invitados)
@@ -141,8 +144,8 @@ Route::middleware(['auth', 'role:1,3'])->group(function () {
     Route::get('/admin/facturas', [AdminFacturaController::class, 'index'])->name('admin.facturas.index');
     Route::get('/admin/facturas/{factura}', [AdminFacturaController::class, 'show'])->name('admin.facturas.show');
     Route::get('/admin/facturas/{factura}/imprimir', [AdminFacturaController::class, 'imprimir'])->name('admin.facturas.imprimir');
-    
-    
+
+
     // Rutas exclusivas de Administrador (SOLO Admin = 1)
     Route::middleware('role:1')->group(function () {
         // Aquí pondremos las rutas de /admin/usuarios (Pantalla 1.3)

@@ -35,19 +35,16 @@
                                             : null;
                                     @endphp
 
-                                    <div class="row mx-0 py-4 g-0 border-bottom cart-page-item"
-                                         data-item-id="{{ $item->id }}"
-                                         data-prenda-id="{{ $prenda?->id }}">
+                                    <div class="row mx-0 py-4 g-0 border-bottom cart-page-item" data-item-id="{{ $item->id }}"
+                                        data-prenda-id="{{ $prenda?->id }}">
                                         <div class="col-2 position-relative">
                                             <picture class="d-block border bg-light">
                                                 @if ($imagenUrl)
-                                                    <img class="img-fluid w-100"
-                                                         src="{{ $imagenUrl }}"
-                                                         alt="{{ $prenda->nombre }}"
-                                                         style="aspect-ratio: 4 / 5; object-fit: cover;">
+                                                    <img class="img-fluid w-100" src="{{ $imagenUrl }}" alt="{{ $prenda->nombre }}"
+                                                        style="aspect-ratio: 4 / 5; object-fit: cover;">
                                                 @else
                                                     <div class="d-flex align-items-center justify-content-center"
-                                                         style="aspect-ratio: 4 / 5;">
+                                                        style="aspect-ratio: 4 / 5;">
                                                         <i class="ri-t-shirt-line text-secondary ri-2x"></i>
                                                     </div>
                                                 @endif
@@ -58,13 +55,12 @@
                                             <div>
                                                 <h6 class="justify-content-between d-flex align-items-start mb-2">
                                                     <a href="{{ $prenda ? route('prendas.detalle', ['prenda' => $prenda->id]) : '#' }}"
-                                                       class="text-decoration-none text-dark">
+                                                        class="text-decoration-none text-dark">
                                                         {{ $prenda->nombre ?? 'Prenda' }}
                                                     </a>
                                                     <button type="button"
-                                                            class="btn btn-sm btn-link text-danger p-0 ms-3 btn-eliminar-item"
-                                                            data-item-id="{{ $item->id }}"
-                                                            aria-label="Quitar prenda">
+                                                        class="btn btn-sm btn-link text-danger p-0 ms-3 btn-eliminar-item"
+                                                        data-item-id="{{ $item->id }}" aria-label="Quitar prenda">
                                                         <i class="ri-close-line ri-lg"></i>
                                                     </button>
                                                 </h6>
@@ -74,7 +70,8 @@
                                                 </span>
                                                 <small class="text-warning d-block mt-1">
                                                     <i class="ri-time-line me-1"></i>
-                                                    Reservado hasta {{ \Carbon\Carbon::parse($item->bloqueada_hasta)->format('h:i A') }}
+                                                    Reservado hasta
+                                                    {{ \Carbon\Carbon::parse($item->bloqueada_hasta)->format('h:i A') }}
                                                 </small>
                                             </div>
 
@@ -112,11 +109,13 @@
 
                         <div class="py-4">
                             @if ($items->isNotEmpty())
-                                <a href="./checkout.html" id="btnProcederCompra" class="btn btn-dark w-100 text-center" role="button">
+                                <a href="{{ route('checkout') }}" id="btnProcederCompra" 
+                                    class="btn btn-dark w-100 text-center" role="button">
                                     Proceder a comprar
                                 </a>
                             @else
-                                <a href="{{ route('prendas.catalogo') }}" class="btn btn-outline-dark w-100 text-center" role="button">
+                                <a href="{{ route('prendas.catalogo') }}" class="btn btn-outline-dark w-100 text-center"
+                                    role="button">
                                     Ir al catálogo
                                 </a>
                             @endif
