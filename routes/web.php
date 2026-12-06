@@ -65,6 +65,7 @@ Route::middleware('role:1')->group(function () {
 // Rutas protegidas del panel administrativo (SOLO Admin = 1 y Empleado = 3)
 Route::middleware(['auth', 'role:1,3'])->group(function () {
     Route::get('/admin', [DashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/dashboard/rentabilidad', [DashboardController::class, 'rentabilidad'])->name('admin.dashboard.rentabilidad');
 
     // Crud de Prendas
     Route::get('/admin/prendas', [PrendaController::class, 'index'])->name('admin.prendas.index');
