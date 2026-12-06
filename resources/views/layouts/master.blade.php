@@ -52,7 +52,7 @@
 
     <!-- Navbar -->
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white flex-column border-0  ">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white flex-column border-0 sticky-top ">
         <div class="container-fluid">
             <div class="w-100">
                 <div class="d-flex justify-content-between align-items-center flex-wrap">
