@@ -114,122 +114,18 @@
     </section>
     <!--/ Top Banner-->
 
-    <!-- Seccion de prendas nuevas -->
-    <section class="container py-5">
-        <div class="text-center mb-4">
-            <h2 class="fw-bold">Nuestras piezas más recientes</h2>
-            <p class="text-muted">Descubre las últimas prendas disponibles en Lorenas Boutique.</p>
+    <!-- Sección de prendas nuevas -->
+<section class="container py-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Nuestras piezas más recientes</h2>
+        <p class="text-muted">Descubre las últimas prendas disponibles en Lorenas Boutique.</p>
+    </div>
+
+    <div class="row g-4" id="prendasRecientes">
+        <div class="col-12 text-center">
+            <p class="text-muted">Cargando prendas...</p>
         </div>
-
-        <div class="row g-4">
-            @forelse($prendas as $prenda)
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card border border-transparent position-relative overflow-hidden h-100 transparent"
-                         data-prenda-id="{{ $prenda->id }}">
-
-                        <div class="card-img position-relative">
-                            <div class="card-badges">
-                                @if ($prenda->reservada)
-                                    <span class="badge badge-card" data-role="badge-superior">
-                                        <span class="f-w-2 f-h-2 bg-warning rounded-circle d-block me-1"></span>
-                                        Reservado
-                                    </span>
-                                @else
-                                    <span class="badge badge-card" data-role="badge-superior">
-                                        <span class="f-w-2 f-h-2 bg-success rounded-circle d-block me-1"></span>
-                                        Pieza Única
-                                    </span>
-                                @endif
-                            </div>
-
-                            <picture class="position-relative overflow-hidden d-block bg-light">
-                                @if($prenda->imagen_url)
-                                    <img
-                                        src="{{ $prenda->imagen_url }}"
-                                        alt="{{ $prenda->nombre }}"
-                                        class="w-100 img-fluid position-relative z-index-10"
-                                        style="aspect-ratio: 4 / 5; object-fit: cover;">
-                                @else
-                                    <div class="d-flex align-items-center justify-content-center bg-light"
-                                        style="aspect-ratio: 4 / 5;">
-                                        <span class="text-muted">Sin imagen</span>
-                                    </div>
-                                @endif
-                            </picture>
-                        </div>
-
-                        <div class="card-body px-0">
-                            <small class="text-muted d-block">
-                                {{ $prenda->marca->nombre ?? 'Sin marca' }}
-                            </small>
-
-                            <span class="text-decoration-none d-block fw-bold">
-                                {{ $prenda->nombre }}
-                            </span>
-
-                            <small class="text-muted d-block">
-                                {{ $prenda->tipoPrenda->nombre ?? 'Sin categoría' }}
-                            </small>
-
-                            <small class="text-muted d-block">
-                                Talla: {{ $prenda->talla->nombre ?? 'No especificada' }}
-                            </small>
-
-                            <small class="text-muted d-block">
-                                {{ $prenda->condicion->nombre ?? 'Sin condición' }}
-                            </small>
-
-                            <p class="mt-2 mb-0 fw-bold">
-                                L. {{ number_format($prenda->precio, 2) }}
-                            </p>
-
-                            <div class="d-flex flex-column align-items-start gap-2 mt-3">
-                                <a href="{{ route('prendas.detalle', ['prenda' => $prenda->id]) }}"
-                                   class="btn btn-psuedo align-self-start">
-                                    Ver prenda
-                                </a>
-
-                                <div id="homeAccionCarrito-{{ $prenda->id }}">
-                                    @auth
-                                        @if (Auth::user()->rol_id === \App\Models\Usuario::ROL_CLIENTE)
-                                            @if ($prenda->reservada)
-                                                <span class="badge bg-warning text-dark align-self-start py-2 px-3">
-                                                    <i class="ri-time-line me-1"></i>
-                                                    {{ $prenda->reservada_por_mi ? 'Reservado en tu carrito' : 'Reservado' }}
-                                                </span>
-                                            @else
-                                                <button type="button"
-                                                        class="btn btn-psuedo align-self-start text-success btn-agregar-carrito"
-                                                        data-prenda-id="{{ $prenda->id }}">
-                                                    <i class="ri-shopping-cart-line me-1"></i>
-                                                    Agregar al carrito
-                                                </button>
-                                            @endif
-                                        @endif
-                                    @else
-                                        @if ($prenda->reservada)
-                                            <span class="badge bg-warning text-dark align-self-start py-2 px-3">
-                                                <i class="ri-time-line me-1"></i> Reservado
-                                            </span>
-                                        @else
-                                            <a href="{{ route('login') }}" class="btn btn-psuedo align-self-start text-success">
-                                                <i class="ri-shopping-cart-line me-1"></i>
-                                                Inicia sesión para agregar
-                                            </a>
-                                        @endif
-                                    @endauth
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @empty
-                <div class="col-12 text-center">
-                    <p class="text-muted">No hay prendas disponibles por el momento.</p>
-                </div>
-            @endforelse
-        </div>
-
+    </div>
         <div class="text-center mt-5">
             <a href="{{ route('prendas.catalogo') }}" class="btn btn-dark">
                 Ver todo el catálogo
@@ -328,6 +224,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         actualizarContadores();
         setInterval(actualizarContadores, 1000);
+        mostrarPrendasRecientes();
     });
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -506,6 +403,232 @@
 
         resultados.append(encabezado, fila);
     }
+
+async function mostrarPrendasRecientes() {
+    const resultados = document.getElementById('prendasRecientes');
+
+    try {
+        const respuesta = await fetch('/api/v1/prendas/recientes', {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        const resultadoApi = await respuesta.json();
+
+        if (!respuesta.ok || !resultadoApi.success) {
+            throw new Error('No se pudieron obtener las prendas recientes.');
+        }
+
+        const prendas = resultadoApi.data;
+
+        resultados.replaceChildren();
+
+        if (prendas.length === 0) {
+            const columna = document.createElement('div');
+            columna.className = 'col-12 text-center';
+
+            const mensaje = document.createElement('p');
+            mensaje.className = 'text-muted';
+            mensaje.textContent = 'No hay prendas disponibles por el momento.';
+
+            columna.appendChild(mensaje);
+            resultados.appendChild(columna);
+            return;
+        }
+
+        const urlDetalle = @json(route('prendas.detalle', ['prenda' => '__ID__']));
+        const urlLogin = @json(route('login'));
+
+        const autenticado = @json(auth()->check());
+
+        const esCliente = @json(
+            auth()->check() &&
+            auth()->user()->rol_id === \App\Models\Usuario::ROL_CLIENTE
+        );
+
+        prendas.forEach((prenda) => {
+            const columna = document.createElement('div');
+            columna.className = 'col-12 col-sm-6 col-lg-3';
+
+            const tarjeta = document.createElement('div');
+            tarjeta.className = 'card border border-transparent position-relative overflow-hidden h-100 transparent';
+            tarjeta.dataset.prendaId = prenda.id;
+
+            // Imagen y badge superior
+            const contenedorImagen = document.createElement('div');
+            contenedorImagen.className = 'card-img position-relative';
+
+            const badges = document.createElement('div');
+            badges.className = 'card-badges';
+
+            const badge = document.createElement('span');
+            badge.className = 'badge badge-card';
+            badge.dataset.role = 'badge-superior';
+
+            const indicador = document.createElement('span');
+            indicador.className = prenda.reservada
+                ? 'f-w-2 f-h-2 bg-warning rounded-circle d-block me-1'
+                : 'f-w-2 f-h-2 bg-success rounded-circle d-block me-1';
+
+            badge.appendChild(indicador);
+            badge.append(
+                document.createTextNode(
+                    prenda.reservada ? 'Reservado' : 'Pieza Única'
+                )
+            );
+
+            badges.appendChild(badge);
+
+            const picture = document.createElement('picture');
+            picture.className = 'position-relative overflow-hidden d-block bg-light';
+
+            if (prenda.imagen_url) {
+                const fotografia = document.createElement('img');
+                fotografia.src = prenda.imagen_url;
+                fotografia.alt = prenda.nombre;
+                fotografia.className = 'w-100 img-fluid position-relative z-index-10';
+                fotografia.style.aspectRatio = '4 / 5';
+                fotografia.style.objectFit = 'cover';
+
+                picture.appendChild(fotografia);
+            } else {
+                const espacioImagen = document.createElement('div');
+                espacioImagen.className = 'd-flex align-items-center justify-content-center bg-light';
+                espacioImagen.style.aspectRatio = '4 / 5';
+
+                const mensajeImagen = document.createElement('span');
+                mensajeImagen.className = 'text-muted';
+                mensajeImagen.textContent = 'Sin imagen';
+
+                espacioImagen.appendChild(mensajeImagen);
+                picture.appendChild(espacioImagen);
+            }
+
+            contenedorImagen.append(badges, picture);
+
+            // Información de la prenda
+            const cuerpo = document.createElement('div');
+            cuerpo.className = 'card-body px-0';
+
+            const marca = document.createElement('small');
+            marca.className = 'text-muted d-block';
+            marca.textContent = prenda.marca?.nombre ?? 'Sin marca';
+
+            const nombre = document.createElement('span');
+            nombre.className = 'text-decoration-none d-block fw-bold';
+            nombre.textContent = prenda.nombre;
+
+            const categoria = document.createElement('small');
+            categoria.className = 'text-muted d-block';
+            categoria.textContent = prenda.tipo_prenda?.nombre ?? 'Sin categoría';
+
+            const talla = document.createElement('small');
+            talla.className = 'text-muted d-block';
+            talla.textContent = `Talla: ${prenda.talla?.nombre ?? 'No especificada'}`;
+
+            const condicion = document.createElement('small');
+            condicion.className = 'text-muted d-block';
+            condicion.textContent = prenda.condicion?.nombre ?? 'Sin condición';
+
+            const precio = document.createElement('p');
+            precio.className = 'mt-2 mb-0 fw-bold';
+            precio.textContent = `L. ${Number(prenda.precio).toFixed(2)}`;
+
+            // Botones
+            const acciones = document.createElement('div');
+            acciones.className = 'd-flex flex-column align-items-start gap-2 mt-3';
+
+            const enlaceDetalle = document.createElement('a');
+            enlaceDetalle.href = urlDetalle.replace(
+                '__ID__',
+                encodeURIComponent(prenda.id)
+            );
+            enlaceDetalle.className = 'btn btn-psuedo align-self-start';
+            enlaceDetalle.textContent = 'Ver prenda';
+
+            acciones.appendChild(enlaceDetalle);
+
+            const accionCarrito = document.createElement('div');
+            accionCarrito.id = `homeAccionCarrito-${prenda.id}`;
+
+            if (autenticado && esCliente) {
+                if (prenda.reservada) {
+                    const badgeReserva = document.createElement('span');
+                    badgeReserva.className = 'badge bg-warning text-dark align-self-start py-2 px-3';
+
+                    const icono = document.createElement('i');
+                    icono.className = 'ri-time-line me-1';
+
+                    badgeReserva.appendChild(icono);
+                    badgeReserva.append(
+                        document.createTextNode(
+                            prenda.reservada_por_mi
+                                ? 'Reservado en tu carrito'
+                                : 'Reservado'
+                        )
+                    );
+
+                    accionCarrito.appendChild(badgeReserva);
+                } else {
+                    const botonCarrito = document.createElement('button');
+                    botonCarrito.type = 'button';
+                    botonCarrito.className = 'btn btn-psuedo align-self-start text-success btn-agregar-carrito';
+                    botonCarrito.dataset.prendaId = prenda.id;
+
+                    botonCarrito.innerHTML = `
+                        <i class="ri-shopping-cart-line me-1"></i>
+                        Agregar al carrito
+                    `;
+
+                    accionCarrito.appendChild(botonCarrito);
+                }
+            } else if (!autenticado) {
+                if (prenda.reservada) {
+                    const badgeReserva = document.createElement('span');
+                    badgeReserva.className = 'badge bg-warning text-dark align-self-start py-2 px-3';
+                    badgeReserva.innerHTML = `
+                        <i class="ri-time-line me-1"></i> Reservado
+                    `;
+
+                    accionCarrito.appendChild(badgeReserva);
+                } else {
+                    const enlaceLogin = document.createElement('a');
+                    enlaceLogin.href = urlLogin;
+                    enlaceLogin.className = 'btn btn-psuedo align-self-start text-success';
+                    enlaceLogin.innerHTML = `
+                        <i class="ri-shopping-cart-line me-1"></i>
+                        Inicia sesión para agregar
+                    `;
+
+                    accionCarrito.appendChild(enlaceLogin);
+                }
+            }
+
+            acciones.appendChild(accionCarrito);
+
+            cuerpo.append(
+                marca,
+                nombre,
+                categoria,
+                talla,
+                condicion,
+                precio,
+                acciones
+            );
+
+            tarjeta.append(contenedorImagen, cuerpo);
+            columna.appendChild(tarjeta);
+            resultados.appendChild(columna);
+        });
+
+    } catch (error) {
+        console.error('Error al cargar prendas recientes:', error);
+        resultados.textContent = 'No se pudieron cargar las prendas recientes.';
+    }
+}
+
 </script>
 
 @endsection
