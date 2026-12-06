@@ -22,7 +22,7 @@ class PrendaSeeder extends Seeder
             'tipo_prenda_id' => 3,
             'talla_id' => 3,
             'condicion_id' => 3,
-            'estado_id' => 3,
+            'estado_id' => 1,
             'sku' => 'sku-00001',
             'nombre' => 'Blusa Azul',
             'descripcion' => 'Blusa elegante de color azul con mangas largas abullonadas y escote amplio',
