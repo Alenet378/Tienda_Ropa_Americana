@@ -100,6 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const urlCatalogo = @json(route('prendas.catalogo.filtrar'));
 
+    window.cargarPrendas = cargarPrendas;
     async function cargarPrendas() {
 
         const parametros = new URLSearchParams({
@@ -171,13 +172,18 @@ function mostrarPrendasCatalogo(prendas) {
         badges.className = 'card-badges';
 
         const insignia = document.createElement('span');
-        insignia.className = 'badge badge-card';
-        
         const indicador = document.createElement('span');
-        indicador.className = 'f-w-2 f-h-2 bg-success rounded-circle d-block me-1';
+        insignia.className = 'badge badge-card';
 
-        insignia.append(indicador, document.createTextNode('Pieza Única'));
-        badges.appendChild(insignia);
+        if (prenda.reservada) {
+            indicador.className = 'f-w-2 f-h-2 bg-warning rounded-circle d-block me-1';
+            insignia.append(indicador, document.createTextNode('Reservado'));
+        } else {
+            indicador.className = 'f-w-2 f-h-2 bg-success rounded-circle d-block me-1';
+            insignia.append(indicador, document.createTextNode('Pieza Única'));
+        }
+
+        badges.appendChild(insignia); 
 
         // Imagen
         const picture = document.createElement('picture');
@@ -252,14 +258,34 @@ function mostrarPrendasCatalogo(prendas) {
                     Ver prenda
                 </a>
 
-                <button type="button" class="btn btn-psuedo align-self-start text-success">
-                    <i class="ri-shopping-cart-line me-1"></i>
-                    Agregar al carrito
-                </button>
-
+                @auth
+                    @if (Auth::user()->rol_id === \App\Models\Usuario::ROL_CLIENTE)
+                        ${prenda.reservada
+                            ? `<span class="badge bg-warning text-dark align-self-start py-2 px-3">
+                                <i class="ri-time-line me-1"></i>
+                                ${prenda.reservada_por_mi ? 'Reservado en tu carrito' : 'Reservado'}
+                            </span>`
+                            : `<button type="button"
+                                    class="btn btn-psuedo align-self-start text-success btn-agregar-carrito"
+                                    data-prenda-id="${prenda.id}">
+                                <i class="ri-shopping-cart-line me-1"></i>
+                                Agregar al carrito
+                            </button>`
+                        }
+                    @endif
+                @else
+                    ${prenda.reservada
+                        ? `<span class="badge bg-warning text-dark align-self-start py-2 px-3">
+                            <i class="ri-time-line me-1"></i> Reservado
+                        </span>`
+                        : `<a href="{{ route('login') }}" class="btn btn-psuedo align-self-start text-success">
+                            <i class="ri-shopping-cart-line me-1"></i>
+                            Inicia sesión para agregar
+                        </a>`
+                    }
+                @endauth
             </div>
         `;
-
 
         cardBody.append(
             marca,

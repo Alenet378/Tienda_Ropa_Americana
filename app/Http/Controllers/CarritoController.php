@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Carrito;
+use Illuminate\Support\Facades\Auth;
 
 class CarritoController extends Controller
 {
@@ -33,14 +34,32 @@ class CarritoController extends Controller
 
         Carrito::create($request->all());
         return redirect()->route('carrito.index')->with('success', '¡Carrito registrado exitosamente en el inventario!');
-        }
+    }
 
     /**
      * Display the specified resource.
      */
     public function show(Carrito $carrito)
     {
-        return redirect()->route('carrito.edit', $carrito);
+        $clienteId = Auth::user()?->cliente?->id;
+
+        $items = collect();
+        $total = 0;
+
+        if ($clienteId) {
+            $carrito = Carrito::where('cliente_id', $clienteId)->first();
+
+        if ($carrito) {
+            $items = $carrito->items()
+                ->where('bloqueada_hasta', '>', now())
+                ->with(['prenda.talla', 'prenda.marca'])
+                ->get();
+
+            $total = $items->sum(fn ($i) => (float) ($i->prenda?->precio ?? 0));
+            }
+        }
+
+        return view('modulo3.cart', compact('items', 'total'));
     }
 
     /**

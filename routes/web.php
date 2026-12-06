@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\CarritoItemController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\PrendaController;
 use App\Http\Controllers\PrendaControllerG;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Admin\ProveedorController;
 use App\Http\Controllers\Admin\TipoPrendaController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CarritoController;
 use App\Http\Controllers\Admin\UsuarioController;
 
 // Ruta default para el home
@@ -35,6 +37,13 @@ Route::get('/prenda/{prenda}', [PrendaControllerG::class, 'detalle'])
 
 
 
+Route::middleware('auth')->group(function(){
+    Route::get('/cart', [CarritoController::class, 'show'])->name('cart');
+    Route::post('/carrito/items', [CarritoItemController::class, 'store'])->name('carrito.items.store');
+    Route::get('/carrito/show', [CarritoItemController::class, 'show'])->name('carrito.show');
+    Route::delete('/carrito/items/{carritoItem}', [CarritoItemController::class, 'destroy'])->name('carrito.items.destroy');
+});
+
 // Rutas de autenticación (solo invitados)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
@@ -47,9 +56,12 @@ Route::middleware('guest')->group(function () {
 // Cerrar sesión y Perfil (cualquier usuario autenticado)
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-
     Route::get('/perfil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/perfil', [ProfileController::class, 'update'])->name('profile.update');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/cart', [CarritoController::class, 'show'])->name('cart');
 });
 
 
@@ -60,6 +72,8 @@ Route::middleware('auth')->group(function () {
         Route::put('/admin/usuarios/{usuario}', [UsuarioController::class, 'update'])->name('admin.usuarios.update');
         Route::patch('/admin/usuarios/{usuario}/toggle-activo', [UsuarioController::class, 'toggleActivo'])->name('admin.usuarios.toggle');
     });
+
+
 
 //Ruta en la web--- Controllador que llama --- Nombre que sale en el controlador
 // Rutas protegidas del panel administrativo (SOLO Admin = 1 y Empleado = 3)

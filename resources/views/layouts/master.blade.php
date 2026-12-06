@@ -9,6 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="">
   <meta name="author" content="">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="keywords" content="">
 
   <!-- Custom Google Fonts-->
@@ -82,8 +83,8 @@
                         <!-- Navbar Cart Icon-->
                         <li class="ms-1 d-inline-block position-relative dropdown-cart">
                             <button class="nav-link me-0 disable-child-pointer border-0 p-0 bg-transparent text-body"
-                                type="button">
-                                Carrito (2)
+                                type="button" id="contadorCarrito">
+                                Carrito
                             </button>
                             <div class="cart-dropdown dropdown-menu">
                             
@@ -94,9 +95,7 @@
                                 </div>
                                 <!-- / Cart Header-->
                             
-                                <!-- Cart Items-->
-                                <div>
-                                    <!-- Item dinamicos agregados al carrito -->
+                                <div id="row_product">
                                 </div>
                                 <!-- /Cart Items-->
                             
@@ -106,12 +105,18 @@
                                         <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-start mb-4 mb-md-2">
                                             <div>
                                                 <p class="m-0 fw-bold fs-5">Total</p>
-                                                <span class="text-muted small">Impuestos incluidos de L00<!-- Impuestos incluidos en HNL --></span>
+                                                <span class="text-muted small">Impuestos incluidos de <!-- Impuestos incluidos en HNL --></span>
                                             </div>
-                                            <p class="m-0 fs-5 fw-bold">L.00<!-- Total de el carrito en HNL --></p>
+                                            <p class="m-0 fs-5 fw-bold"><!-- Total de el carrito en HNL --></p>
                                         </div>
                                     </div>
-                                    <a href="./cart.html" class="btn btn-outline-dark w-100 text-center mt-4" role="button">Ver Carrito</a>
+                                    @auth
+                                        @if (Auth::user()->rol_id === \App\Models\Usuario::ROL_CLIENTE)
+                                            <a href="{{ route('cart') }}" class="btn btn-outline-dark w-100 text-center mt-4" role="button">Ver Carrito</a>
+                                        @endif
+                                    @else
+                                        <a href="{{ route('login') }}" class="btn btn-outline-dark w-100 text-center mt-4" role="button">Ver Carrito</a>
+                                    @endauth
                                     <a href="./checkout.html" class="btn btn-dark w-100 text-center mt-2" role="button">Proceder a comprar</a>
                                 </div>
                                 <!-- / Cart Summary-->
@@ -418,6 +423,274 @@
     
     <!-- Theme JS -->
     <script src="{{ asset('theme/assets/js/theme.bundle.js') }}"></script>
+
+    <script>
+    const rowProduct = document.getElementById('row_product');
+    const contadorCarrito = document.getElementById('contadorCarrito');
+
+    function renderizarCarrito(data) {
+        const totalTexto = document.querySelector('.cart-dropdown .fs-5.fw-bold:last-of-type');
+
+        if (contadorCarrito && typeof data.cantidad !== 'undefined') {
+            contadorCarrito.textContent = `Carrito (${data.cantidad})`;
+        }
+
+        if (totalTexto && typeof data.total !== 'undefined') {
+            totalTexto.textContent = `L.${data.total}`;
+        }
+
+        if (!rowProduct) return;
+        rowProduct.replaceChildren();
+
+        const items = Array.isArray(data.items)
+            ? data.items
+            : (data.item ? [data.item] : []);
+
+        if (items.length === 0) {
+            const vacio = document.createElement('p');
+            vacio.className = 'text-muted small py-3 mb-0 text-center';
+            vacio.textContent = 'Tu carrito está vacío.';
+            rowProduct.appendChild(vacio);
+            return;
+        }
+
+        items.forEach(item => {
+            if (!item?.prenda) return;
+
+            const fila = document.createElement('div');
+            fila.className = 'row align-items-center border-bottom py-2';
+            fila.dataset.itemId = item.id;
+            fila.dataset.prendaId = item.prenda.id;
+
+            const colCant = document.createElement('div');
+            colCant.className = 'col-auto';
+            colCant.innerHTML = '<span>1</span>';
+
+            const colNombre = document.createElement('div');
+            colNombre.className = 'col';
+            const pNombre = document.createElement('p');
+            pNombre.className = 'mb-0 small fw-bold';
+            pNombre.textContent = item.prenda.nombre;
+            colNombre.appendChild(pNombre);
+
+            const colPrecio = document.createElement('div');
+            colPrecio.className = 'col-auto';
+            const spanPrecio = document.createElement('span');
+            spanPrecio.className = 'small';
+            spanPrecio.textContent = `L.${item.prenda.precio}`;
+            colPrecio.appendChild(spanPrecio);
+
+            const colEliminar = document.createElement('div');
+            colEliminar.className = 'col-auto';
+            const btnEliminar = document.createElement('button');
+            btnEliminar.type = 'button';
+            btnEliminar.className = 'btn btn-sm btn-link text-danger p-0 text-decoration-none btn-eliminar-item';
+            btnEliminar.dataset.itemId = item.id;
+            btnEliminar.setAttribute('aria-label', 'Quitar prenda');
+            btnEliminar.innerHTML = '<i class="ri-close-line ri-lg"></i>';
+            colEliminar.appendChild(btnEliminar);
+
+            fila.append(colCant, colNombre, colPrecio, colEliminar);
+            rowProduct.appendChild(fila);
+        });
+    }
+
+    async function cargarCarritoDesdeBD() {
+        try {
+            const respuesta = await fetch("{{ route('carrito.show') }}", {
+                headers: { 'Accept': 'application/json' }
+            });
+            if (!respuesta.ok) return;
+            const data = await respuesta.json();
+            if (!Array.isArray(data.items) && typeof data.cantidad === 'undefined') return;
+            renderizarCarrito(data);
+        } catch (error) {
+            console.error('Error al cargar el carrito:', error);
+        }
+    }
+
+    function actualizarTarjetaHome(prendaId, reservada) {
+        const card = document.querySelector(`.card[data-prenda-id="${prendaId}"]`);
+        if (card) {
+            const badgeSuperior = card.querySelector('[data-role="badge-superior"]');
+            if (badgeSuperior) {
+                badgeSuperior.innerHTML = reservada
+                    ? '<span class="f-w-2 f-h-2 bg-warning rounded-circle d-block me-1"></span>Reservado'
+                    : '<span class="f-w-2 f-h-2 bg-success rounded-circle d-block me-1"></span>Pieza Única';
+            }
+        }
+
+        const contenedorAccion = document.getElementById(`homeAccionCarrito-${prendaId}`);
+        if (contenedorAccion) {
+            contenedorAccion.innerHTML = reservada
+                ? `<span class="badge bg-warning text-dark align-self-start py-2 px-3">
+                       <i class="ri-time-line me-1"></i>
+                       Reservado en tu carrito
+                   </span>`
+                : `<button type="button"
+                           class="btn btn-psuedo align-self-start text-success btn-agregar-carrito"
+                           data-prenda-id="${prendaId}">
+                       <i class="ri-shopping-cart-line me-1"></i>
+                       Agregar al carrito
+                   </button>`;
+        }
+
+        if (typeof window.refrescarBusquedaHome === 'function') {
+            window.refrescarBusquedaHome();
+        }
+    }
+
+    function actualizarVistaDetalle(prendaId, reservada) {
+        const contenedorDetalle = document.querySelector(`#detalleAccionCarrito[data-prenda-id="${prendaId}"]`);
+        if (!contenedorDetalle) return;
+
+        const disponibilidad = document.getElementById('detalleDisponibilidad');
+
+        if (reservada) {
+            if (disponibilidad) {
+                disponibilidad.className = 'text-warning fw-bold';
+                disponibilidad.textContent = 'Reservado';
+            }
+            contenedorDetalle.innerHTML = `
+                <span class="badge bg-warning text-dark py-2 px-3">
+                    <i class="ri-time-line me-1"></i>
+                    Reservado en tu carrito
+                </span>
+            `;
+        } else {
+            if (disponibilidad) {
+                disponibilidad.className = 'text-success fw-bold';
+                disponibilidad.textContent = 'Disponible';
+            }
+            contenedorDetalle.innerHTML = `
+                <button type="button"
+                        class="btn btn-psuedo align-self-start text-success btn-agregar-carrito"
+                        data-prenda-id="${prendaId}">
+                    <i class="ri-shopping-cart-line me-1"></i>
+                    Agregar al carrito
+                </button>
+            `;
+        }
+    }
+
+    function sincronizarPaginaCarrito(data, itemIdEliminado = null) {
+        if (itemIdEliminado) {
+            document.querySelector(`.cart-page-item[data-item-id="${itemIdEliminado}"]`)?.remove();
+        }
+
+        const cartPageCantidad = document.getElementById('cartPageCantidad');
+        if (cartPageCantidad && typeof data.cantidad !== 'undefined') {
+            cartPageCantidad.textContent = data.cantidad;
+        }
+
+        const cartPageTotal = document.getElementById('cartPageTotal');
+        if (cartPageTotal && typeof data.total !== 'undefined') {
+            cartPageTotal.textContent = `L. ${data.total}`;
+        }
+
+        const cartPageLista = document.getElementById('cartPageLista');
+        if (cartPageLista && data.cantidad === 0) {
+            cartPageLista.innerHTML = `
+                <div class="py-5 text-center" id="cartPageVacio">
+                    <p class="text-muted mb-3">Tu carrito está vacío o tus reservas han expirado.</p>
+                    <a href="{{ route('prendas.catalogo') }}" class="btn btn-dark">
+                        Explorar catálogo
+                    </a>
+                </div>
+            `;
+            document.getElementById('btnProcederCompra')?.remove();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', cargarCarritoDesdeBD);
+
+    document.addEventListener('click', async (event) => {
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+
+        // 1. Agregar prenda al carrito
+        const botonAgregar = event.target.closest('.btn-agregar-carrito');
+        if (botonAgregar) {
+            event.preventDefault();
+            const prendaId = botonAgregar.dataset.prendaId;
+            botonAgregar.disabled = true;
+
+            try {
+                const respuesta = await fetch("{{ route('carrito.items.store') }}", {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    body: JSON.stringify({ prenda_id: prendaId })
+                });
+
+                const data = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    console.error('Error al agregar al carrito:', data.message || data);
+                    return;
+                }
+
+                await cargarCarritoDesdeBD();
+                actualizarTarjetaHome(prendaId, true);
+                actualizarVistaDetalle(prendaId, true);
+
+                if (typeof window.cargarPrendas === 'function') {
+                    window.cargarPrendas();
+                }
+            } catch (error) {
+                console.error('Error de red al agregar:', error);
+            } finally {
+                botonAgregar.disabled = false;
+            }
+            return;
+        }
+
+        // 2. Eliminar prenda del carrito
+        const botonEliminar = event.target.closest('.btn-eliminar-item');
+        if (botonEliminar) {
+            event.preventDefault();
+            event.stopPropagation();
+            const itemId = botonEliminar.dataset.itemId;
+            const urlEliminar = "{{ route('carrito.items.destroy', ':id') }}".replace(':id', itemId);
+            botonEliminar.disabled = true;
+
+            try {
+                const respuesta = await fetch(urlEliminar, {
+                    method: 'DELETE',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    }
+                });
+
+                const data = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    console.error('Error al quitar del carrito:', data.message || data);
+                    return;
+                }
+
+                renderizarCarrito(data);
+                sincronizarPaginaCarrito(data, itemId);
+
+                if (data.prenda_id) {
+                    actualizarTarjetaHome(data.prenda_id, false);
+                    actualizarVistaDetalle(data.prenda_id, false);
+                }
+
+                if (typeof window.cargarPrendas === 'function') {
+                    window.cargarPrendas();
+                }
+            } catch (error) {
+                console.error('Error de red al eliminar:', error);
+            } finally {
+                botonEliminar.disabled = false;
+            }
+        }
+    });
+</script>
 </body>
 
 </html>

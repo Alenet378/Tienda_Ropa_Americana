@@ -83,11 +83,11 @@
                 </p>
 
                 <p class="mb-0">
-                    <strong>Disponibilidad:</strong>
-                    <span class="text-success fw-bold">
-                        {{ $prenda->estado->nombre ?? 'No especificada' }}
-                    </span>
-                </p>
+                <strong>Disponibilidad:</strong>
+                <span id="detalleDisponibilidad" class="{{ $prenda->reservada ? 'text-warning' : 'text-success' }} fw-bold">
+                    {{ $prenda->reservada ? 'Reservado' : ($prenda->estado->nombre ?? 'No especificada') }}
+                </span>
+            </p>
 
             </div>
 
@@ -96,11 +96,36 @@
             </p>
 
             <!-- Agregar al carrito -->
-            <button type="button"
-                    class="btn btn-psuedo text-success w-100 mb-4">
-                <i class="ri-shopping-cart-line me-2"></i>
-                Agregar al carrito
-            </button>
+            <div id="detalleAccionCarrito" data-prenda-id="{{ $prenda->id }}">
+                @auth
+                    @if (Auth::user()->rol_id === \App\Models\Usuario::ROL_CLIENTE)
+                        @if ($prenda->reservada)
+                            <span class="badge bg-warning text-dark py-2 px-3">
+                                <i class="ri-time-line me-1"></i>
+                                {{ $prenda->reservada_por_mi ? 'Reservado en tu carrito' : 'Reservado' }}
+                            </span>
+                        @else
+                            <button type="button"
+                                    class="btn btn-psuedo align-self-start text-success btn-agregar-carrito"
+                                    data-prenda-id="{{ $prenda->id }}">
+                                <i class="ri-shopping-cart-line me-1"></i>
+                                Agregar al carrito
+                            </button>
+                        @endif
+                    @endif
+                @else
+                    @if ($prenda->reservada)
+                        <span class="badge bg-warning text-dark py-2 px-3">
+                            <i class="ri-time-line me-1"></i> Reservado
+                        </span>
+                    @else
+                        <a href="{{ route('login') }}" class="btn btn-psuedo align-self-start text-success">
+                            <i class="ri-shopping-cart-line me-1"></i>
+                            Inicia sesión para agregar
+                        </a>
+                    @endif
+                @endauth
+            </div>
 
             <!-- Características -->
             <div class="row g-3 my-4">
@@ -167,10 +192,17 @@
                                     <div class="card-img position-relative">
 
                                         <div class="card-badges">
-                                            <span class="badge badge-card">
-                                                <span class="f-w-2 f-h-2 bg-success rounded-circle d-block me-1"></span>
-                                                Pieza Única
-                                            </span>
+                                            @if ($relacionada->reservada)
+                                                <span class="badge badge-card">
+                                                    <span class="f-w-2 f-h-2 bg-warning rounded-circle d-block me-1"></span>
+                                                    Reservado
+                                                </span>
+                                            @else
+                                                <span class="badge badge-card">
+                                                    <span class="f-w-2 f-h-2 bg-success rounded-circle d-block me-1"></span>
+                                                    Pieza Única
+                                                </span>
+                                            @endif
                                         </div>
 
                                         <picture class="position-relative overflow-hidden d-block bg-light">
