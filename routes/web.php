@@ -15,6 +15,8 @@ use App\Http\Controllers\Admin\TipoPrendaController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\UsuarioController;
+use App\Http\Controllers\Admin\OrdenController as AdminOrdenController;
+use App\Http\Controllers\Admin\FacturaController as AdminFacturaController;
 
 // Ruta default para el home
 Route::get('/', [PrendaControllerG::class, 'home'])->name('home');
@@ -72,7 +74,7 @@ Route::middleware(['auth', 'role:1,3'])->group(function () {
     Route::post('/admin/prendas', [PrendaController::class, 'store'])->name('admin.prendas.store');
     Route::put('/admin/prendas/{prenda}', [PrendaController::class, 'update'])->name('admin.prendas.update');
     Route::delete('/admin/prendas/{prenda}', [PrendaController::class, 'destroy'])->name('admin.prendas.destroy');
-    
+
     // Crud de Fardos
     Route::get('/admin/fardos', [FardoController::class, 'index'])->name('admin.fardos.index');
     Route::post('/admin/fardos', [FardoController::class, 'store'])->name('admin.fardos.store');
@@ -114,6 +116,14 @@ Route::middleware(['auth', 'role:1,3'])->group(function () {
     Route::post('/admin/tallas', [TallaController::class, 'store'])->name('admin.tallas.store');
     Route::put('/admin/tallas/{talla}', [TallaController::class, 'update'])->name('admin.tallas.update');
     Route::delete('/admin/tallas/{talla}', [TallaController::class, 'destroy'])->name('admin.tallas.destroy');
+
+    // Órdenes (solo lectura)
+    Route::get('/admin/ordenes', [AdminOrdenController::class, 'index'])->name('admin.ordenes.index');
+    Route::get('/admin/ordenes/{orden}', [AdminOrdenController::class, 'show'])->name('admin.ordenes.show');
+
+    // Facturas (solo lectura)
+    Route::get('/admin/facturas', [AdminFacturaController::class, 'index'])->name('admin.facturas.index');
+    Route::get('/admin/facturas/{factura}', [AdminFacturaController::class, 'show'])->name('admin.facturas.show');
 
     // Rutas exclusivas de Administrador (SOLO Admin = 1)
     Route::middleware('role:1')->group(function () {
