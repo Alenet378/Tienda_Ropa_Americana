@@ -117,7 +117,7 @@
                                     @else
                                         <a href="{{ route('login') }}" class="btn btn-outline-dark w-100 text-center mt-4" role="button">Ver Carrito</a>
                                     @endauth
-                                    <a href="./checkout.html" class="btn btn-dark w-100 text-center mt-2" role="button">Proceder a comprar</a>
+                                    <a href="{{ route('checkout') }}" class="btn btn-dark w-100 text-center mt-2" role="button">Proceder a comprar</a>
                                 </div>
                                 <!-- / Cart Summary-->
                               </div>

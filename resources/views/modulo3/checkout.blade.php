@@ -3,9 +3,9 @@
 @section('title', 'Finalizar compra | Lorenas Boutique')
 
 @section('contenido')
-    <section class="mt-0 overflow-lg-hidden vh-lg-100">
+    <section class="mt-0">
         <div class="container">
-            <div class="row g-0 vh-lg-100">
+            <div class="row g-0">
 
                 {{-- Columna izquierda: envío y pago --}}
                 <div class="col-12 col-lg-7 pt-5 pt-lg-10">
