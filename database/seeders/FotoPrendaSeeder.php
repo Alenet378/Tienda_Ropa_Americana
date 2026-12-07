@@ -15,7 +15,7 @@ class FotoPrendaSeeder extends Seeder
     {
         FotoPrenda::insert([
 
-        //agregamos la ruta de las fotos de las prendas
+
         ['prenda_id' => 1, 'ruta' => 'public/img/blusa/azul.jpg','orden' => 1],
         ['prenda_id' => 2, 'ruta' => 'public/img/blusa/blanco.jpg','orden' => 1],
         ['prenda_id' => 3, 'ruta' => 'public/img/blusa/naranja.jpg','orden' => 1],

@@ -3,7 +3,7 @@
 
 @section('contenido')
 
-<!-- barra superior -->
+
 <section class="bg-dark py-4">
     <div class="container-fluid">
         <nav aria-label="breadcrumb">
@@ -27,10 +27,10 @@
 
 <main class="container-fluid mt-5">
 
-    <!-- Información principal de la prenda -->
+
     <section class="row g-4">
 
-        <!-- Imagen -->
+
         <div class="col-12 col-lg-6" data-aos="fade-right">
             <picture class="d-block bg-light">
                 @if($prenda->imagen_url)
@@ -48,7 +48,7 @@
             </picture>
         </div>
 
-        <!-- Información -->
+
         <div class="col-12 col-lg-6" data-aos="fade-in">
 
             <div class="mb-3">
@@ -95,7 +95,7 @@
                 {{ $prenda->descripcion ?? 'Sin descripción disponible.' }}
             </p>
 
-            <!-- Agregar al carrito -->
+
             <div id="detalleAccionCarrito" data-prenda-id="{{ $prenda->id }}">
                 @auth
                     @if (Auth::user()->rol_id === \App\Models\Usuario::ROL_CLIENTE)
@@ -127,7 +127,7 @@
                 @endauth
             </div>
 
-            <!-- Características -->
+
             <div class="row g-3 my-4">
                 <div class="col-4 text-center">
                     <i class="ri-shopping-bag-line ri-2x"></i>
@@ -148,7 +148,7 @@
         </div>
     </section>
 
-    <!-- Prendas relacionadas -->
+
     <section class="mt-7" data-aos="fade-up">
 
         <h2 class="fs-4 fw-bold mb-4">
@@ -258,7 +258,6 @@
 
                 </div>
 
-                <!-- Flechas -->
                 <div class="detalle-swiper-prev position-absolute top-50 start-0 translate-middle-y z-index-30 cursor-pointer bg-white px-3 py-4 shadow-sm">
                     <i class="ri-arrow-left-s-line ri-lg"></i>
                 </div>

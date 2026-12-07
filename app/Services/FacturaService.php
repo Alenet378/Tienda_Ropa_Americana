@@ -15,8 +15,7 @@ class FacturaService
         return DB::transaction(function () use ($orden) {
             $orden->loadMissing(['items.prenda', 'cliente.usuario']);
 
-            // lockForUpdate: si dos compras llegan a la vez, la segunda espera
-            // y recibe el número siguiente
+
             $cai = Cai::where('activo', true)->lockForUpdate()->first();
 
             if (! $cai) {
@@ -46,7 +45,7 @@ class FacturaService
                 'numero'          => sprintf('%s-%s-%s-%08d',
                     $cai->establecimiento, $cai->punto_emision,
                     $cai->tipo_documento, $cai->correlativo_actual),
-                // Los datos del cliente se copian: la factura queda congelada
+
                 'rtn_cliente'     => $orden->cliente->rtn,
                 'nombre_cliente'  => $orden->cliente->usuario->nombre,
                 'importe_gravado' => $orden->subtotal,

@@ -27,7 +27,7 @@
         </div>
     @endif
 
-    {{-- Formulario rápido para agregar --}}
+
     <div class="card mb-4">
         <div class="card-header"><strong>Nueva talla</strong></div>
         <div class="card-body">
@@ -68,7 +68,6 @@
         </div>
     </div>
 
-    {{-- Tabla --}}
     <div class="card mb-4">
         <div class="card-header"><strong>Listado de tallas</strong></div>
         <div class="card-body">
@@ -123,7 +122,7 @@
         </div>
     </div>
 
-    {{-- Modal Editar único --}}
+
     <div class="modal fade" id="modalEditarTalla" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <form id="formEditarTalla" method="POST" class="modal-content">

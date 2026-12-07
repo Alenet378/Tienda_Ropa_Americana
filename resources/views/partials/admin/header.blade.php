@@ -8,8 +8,7 @@
             </svg>
         </button>
 
-        <ul class="header-nav ms-auto">
-            <!-- Selector de tema -->
+
             <li class="nav-item dropdown">
                 <button class="btn btn-link nav-link py-2 px-2 d-flex align-items-center" type="button"
                         aria-expanded="false" data-coreui-toggle="dropdown">
@@ -28,7 +27,7 @@
                 <div class="vr h-100 mx-2 text-body text-opacity-75"></div>
             </li>
 
-            <!-- Menú del usuario -->
+
             <li class="nav-item dropdown">
                 <a class="nav-link py-0 pe-0" data-coreui-toggle="dropdown" href="#" role="button"
                    aria-haspopup="true" aria-expanded="false">
@@ -48,7 +47,7 @@
         </ul>
     </div>
 
-    <!-- Ruta de navegación -->
+
     <div class="container-fluid px-4">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb my-0">

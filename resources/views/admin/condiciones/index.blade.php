@@ -27,7 +27,7 @@
         </div>
     @endif
 
-    {{-- Formulario rápido para agregar --}}
+
     <div class="card mb-4">
         <div class="card-header"><strong>Nueva condición</strong></div>
         <div class="card-body">
@@ -45,7 +45,7 @@
         </div>
     </div>
 
-    {{-- Tabla --}}
+
     <div class="card mb-4">
         <div class="card-header"><strong>Listado de condiciones</strong></div>
         <div class="card-body">
@@ -93,7 +93,6 @@
         </div>
     </div>
 
-    {{-- Modal Editar único --}}
     <div class="modal fade" id="modalEditarCondicion" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <form id="formEditarCondicion" method="POST" class="modal-content">

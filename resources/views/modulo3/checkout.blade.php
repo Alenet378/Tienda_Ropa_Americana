@@ -7,7 +7,7 @@
         <div class="container">
             <div class="row g-0">
 
-                {{-- Columna izquierda: envío y pago --}}
+
                 <div class="col-12 col-lg-7 pt-5 pt-lg-10">
                     <div class="pe-lg-5">
                         <nav class="d-none d-md-block">
@@ -102,7 +102,6 @@
                     </div>
                 </div>
 
-                {{-- Columna derecha: resumen del pedido --}}
                 <div class="col-12 col-lg-5 bg-light pt-lg-10 aside-checkout pb-5 pb-lg-0 my-5 my-lg-0">
                     <div class="p-4 py-lg-0 pe-lg-0 ps-lg-5">
                         <div class="pb-3">
@@ -179,7 +178,7 @@
         const textoBoton = btnPagar.textContent;
 
         form.addEventListener('submit', async (e) => {
-            e.preventDefault();   // evita el envío normal que recarga la página
+            e.preventDefault();   
             btnPagar.disabled = true;
             btnPagar.textContent = 'Procesando...';
             cajaErrores.classList.add('d-none');
@@ -197,7 +196,7 @@
                 const data = await res.json();
 
                 if (res.ok) {
-                    window.location.href = data.redirect;   // lleva a la factura
+                    window.location.href = data.redirect; 
                     return;
                 }
 

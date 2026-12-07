@@ -4,9 +4,9 @@
 
 @section('contenido')
 
-    <!-- / Top banner -->
+
     <section class="vh-50 vh-lg-50 container-fluid rounded overflow-hidden" data-aos="fade-in">
-        <!-- Swiper Info -->
+
         <div class="swiper-container overflow-hidden rounded h-100 bg-light" data-swiper data-options='{
           "spaceBetween": 0,
           "slidesPerView": 1,
@@ -30,7 +30,7 @@
           }'>
           <div class="swiper-wrapper">
 
-            <!-- Slide-->
+
             <div class="swiper-slide position-relative h-100 w-100">
               <div class="w-100 h-100 overflow-hidden position-absolute z-index-1 top-0 start-0 end-0 bottom-0">
                 <div class="w-100 h-100 bg-img-cover bg-pos-center-center overflow-hidden" data-swiper-parallax="-100"
@@ -66,9 +66,7 @@
                 </div>
               </div>
             </div>
-            <!-- /Slide-->
 
-            <!-- Slide-->
             <div class="swiper-slide position-relative h-100 w-100">
               <div class="w-100 h-100 overflow-hidden position-absolute z-index-1 top-0 start-0 end-0 bottom-0">
                 <div class="w-100 h-100 bg-img-cover bg-pos-center-center overflow-hidden" data-swiper-parallax="-100"
@@ -104,7 +102,6 @@
                 </div>
               </div>
             </div>
-            <!-- /Slide-->
 
           </div>
 
@@ -112,9 +109,7 @@
 
         </div>
     </section>
-    <!--/ Top Banner-->
 
-    <!-- Sección de prendas nuevas -->
 <section class="container py-5">
     <div class="text-center mb-4">
         <h2 class="fw-bold">Nuestras piezas más recientes</h2>
@@ -133,7 +128,7 @@
         </div>
     </section>
 
-    <!-- Featured Brands-->
+
     <div class="brand-section container-fluid" data-aos="fade-in">
         <div class="bg-overlay-sides-white-to-transparent bg-white py-5 py-md-7">
             <section class="marquee marquee-hover-pause">
@@ -164,9 +159,7 @@
             </section>
         </div>
     </div>
-    <!--/ Featured Brands-->
 
-    <!-- Buscador -->
     <section class="container py-4">
         <div class="text-center mb-4">
             <h2 class="fw-bold">Encuentra tu próximo estilo</h2>
@@ -185,7 +178,7 @@
             </div>
         </form>
 
-        <!-- Contenedor de busqueda -->
+
         <div id="resultadosBusqueda" class="mt-4">
         </div>
     </section>
@@ -456,7 +449,7 @@ async function mostrarPrendasRecientes() {
             tarjeta.className = 'card border border-transparent position-relative overflow-hidden h-100 transparent';
             tarjeta.dataset.prendaId = prenda.id;
 
-            // Imagen y badge superior
+
             const contenedorImagen = document.createElement('div');
             contenedorImagen.className = 'card-img position-relative';
 
@@ -508,7 +501,7 @@ async function mostrarPrendasRecientes() {
 
             contenedorImagen.append(badges, picture);
 
-            // Información de la prenda
+
             const cuerpo = document.createElement('div');
             cuerpo.className = 'card-body px-0';
 
@@ -536,7 +529,7 @@ async function mostrarPrendasRecientes() {
             precio.className = 'mt-2 mb-0 fw-bold';
             precio.textContent = `L. ${Number(prenda.precio).toFixed(2)}`;
 
-            // Botones
+
             const acciones = document.createElement('div');
             acciones.className = 'd-flex flex-column align-items-start gap-2 mt-3';
 

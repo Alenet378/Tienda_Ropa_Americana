@@ -10,7 +10,7 @@ class CostoPrendaSeeder extends Seeder
 {
     public function run(): void
     {
-        // Costo = 40% del precio de venta. El fardo se toma de la propia prenda.
+
         $filas = Prenda::doesntHave('costo')->get()->map(fn ($p) => [
             'prenda_id'  => $p->id,
             'fardo_id'   => $p->fardo_id,

@@ -22,12 +22,12 @@ class OrdenSeeder extends Seeder
 
         $clientes = Cliente::orderBy('id')->get();
 
-        // Las prendas que ya están marcadas como Vendida
+
         $vendidas = Prenda::whereHas('estado', fn ($q) => $q->where('nombre', 'Vendida'))
             ->orderBy('id')
             ->get();
 
-        // Cuántas prendas lleva cada orden (suma 7), su estado y hace cuántos días se hizo
+
         $plan = [
             ['prendas' => 2, 'estado' => 'entregada', 'dias' => 28,
              'departamento' => 'Francisco Morazán', 'ciudad' => 'Tegucigalpa',  'direccion' => 'Col. Kennedy, bloque 12, casa 4'],
@@ -68,7 +68,7 @@ class OrdenSeeder extends Seeder
                 foreach ($prendas as $prenda) {
                     $orden->items()->create([
                         'prenda_id' => $prenda->id,
-                        'precio'    => $prenda->precio,   // precio congelado, sin ISV
+                        'precio'    => $prenda->precio,   
                     ]);
                 }
             }

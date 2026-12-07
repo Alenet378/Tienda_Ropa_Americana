@@ -179,11 +179,11 @@
     const modalFardo = new coreui.Modal(document.getElementById('modalFardo'));
     const modalEliminar = new coreui.Modal(document.getElementById('modalEliminar'));
 
-    let urlActual = null;      // a dónde se envía el formulario
-    let metodoActual = 'POST'; // POST = crear, PUT = editar
+    let urlActual = null;      
+    let metodoActual = 'POST'; 
     let filaEliminar = null;
 
-    // ---------- Utilidades ----------
+
     const esc = (t) => String(t ?? '').replace(/[&<>"']/g, c =>
         ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -200,7 +200,7 @@
         setTimeout(() => caja.innerHTML = '', 4000);
     }
 
-    // Dibuja (o redibuja) una fila con los datos del fardo
+
     function pintarFila(tr, f) {
         tr.id = 'fila-' + f.id;
         tr.innerHTML = `
@@ -228,7 +228,7 @@
         eliminar.dataset.codigo = f.codigo;
     }
 
-    // ---------- Abrir el modal para CREAR ----------
+
     document.getElementById('btnNuevo').addEventListener('click', () => {
         form.reset();
         cajaErrores.classList.add('d-none');
@@ -240,7 +240,7 @@
         modalFardo.show();
     });
 
-    // ---------- Botones de cada fila (Editar y Eliminar) ----------
+
     tbody.addEventListener('click', (e) => {
         const editar = e.target.closest('.btn-editar');
         if (editar) {
@@ -268,9 +268,9 @@
         }
     });
 
-    // ---------- Guardar (crear o editar) con fetch ----------
+
     form.addEventListener('submit', async (e) => {
-        e.preventDefault();   // evita el envío normal que recarga la página
+        e.preventDefault();  
         btnGuardar.disabled = true;
         btnGuardar.textContent = 'Guardando...';
         cajaErrores.classList.add('d-none');
@@ -290,7 +290,7 @@
             if (res.ok) {
                 const f = data.fardo;
                 if (metodoActual === 'POST') {
-                    const vacia = tbody.querySelector('td[colspan]');   // quita "No hay fardos"
+                    const vacia = tbody.querySelector('td[colspan]');  
                     if (vacia) vacia.parentElement.remove();
                     const tr = document.createElement('tr');
                     pintarFila(tr, f);
@@ -320,7 +320,7 @@
         }
     });
 
-    // ---------- Confirmar eliminar con fetch ----------
+
     const btnConfirmar = document.getElementById('btnConfirmarEliminar');
     btnConfirmar.addEventListener('click', async () => {
         const errorBox = document.getElementById('eliminarError');

@@ -27,7 +27,7 @@
         </div>
     @endif
 
-    {{-- Formulario rápido para crear Operadores / Administradores --}}
+
     <div class="card mb-4">
         <div class="card-header"><strong>Registrar nuevo operador o administrador</strong></div>
         <div class="card-body">
@@ -76,7 +76,6 @@
         </div>
     </div>
 
-    {{-- Tabla de Usuarios con Filtro --}}
     <div class="card mb-4">
         <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
             <strong>Usuarios registrados ({{ $usuarios->total() }})</strong>
@@ -185,7 +184,7 @@
         </div>
     </div>
 
-    {{-- Modal Editar Usuario único --}}
+
     <div class="modal fade" id="modalEditarUsuario" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <form id="formEditarUsuario" method="POST" class="modal-content">

@@ -12,7 +12,7 @@
         <p class="text-muted">Encuentra prendas únicas para tu estilo.</p>
     </div>
 
-    <!-- Buscador -->
+
     <div class="input-group input-group-lg mb-4">
         <input type="search" id="buscadorCatalogo" class="form-control" placeholder="Buscar prendas, marcas o categorías...">
         <button class="btn btn-dark" id="btnBuscar" type="button">
@@ -20,7 +20,7 @@
         </button>
     </div>
 
-    <!-- Filtros -->
+
     <div class="row g-3 mb-4">
 
         <div class="col-12 col-sm-6 col-lg-3">
@@ -88,7 +88,7 @@
 
 
 <script>
-    // Copia del buscador de home para reutilizar
+
 document.addEventListener('DOMContentLoaded', () => {
 
     const buscador = document.getElementById('buscadorCatalogo');
@@ -159,15 +159,15 @@ function mostrarPrendasCatalogo(prendas) {
         const columna = document.createElement('div');
         columna.className = 'col-12 col-sm-6 col-lg-3';
 
-        // Card
+
         const card = document.createElement('div');
         card.className = 'card border border-transparent position-relative overflow-hidden h-100 transparent';
 
-        // Contenedor de imagen
+
         const cardImg = document.createElement('div');
         cardImg.className = 'card-img position-relative';
 
-        // Badge
+
         const badges = document.createElement('div');
         badges.className = 'card-badges';
 
@@ -185,7 +185,7 @@ function mostrarPrendasCatalogo(prendas) {
 
         badges.appendChild(insignia); 
 
-        // Imagen
+
         const picture = document.createElement('picture');
         picture.className = 'position-relative overflow-hidden d-block bg-light';
 
@@ -216,7 +216,7 @@ function mostrarPrendasCatalogo(prendas) {
 
         cardImg.append(badges, picture);
 
-        // Información
+
         const cardBody = document.createElement('div');
         cardBody.className = 'card-body px-0';
 
@@ -307,12 +307,12 @@ function mostrarPrendasCatalogo(prendas) {
 }
 
 
-    // Cambios en filtros
+
     [categoria, marca, talla, condicion].forEach(filtro => {
         filtro.addEventListener('change', cargarPrendas);
     });
 
-    // Buscar
+
     document.getElementById('btnBuscar')
         .addEventListener('click', cargarPrendas);
 
@@ -323,7 +323,7 @@ function mostrarPrendasCatalogo(prendas) {
         }
     });
 
-    // Limpiar filtros
+
     document.getElementById('limpiarFiltros')
         .addEventListener('click', () => {
             buscador.value = '';
@@ -335,7 +335,6 @@ function mostrarPrendasCatalogo(prendas) {
             cargarPrendas();
         });
 
-    // Carga inicial
     cargarPrendas();
 });
 </script>

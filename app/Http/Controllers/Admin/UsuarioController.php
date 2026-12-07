@@ -43,7 +43,7 @@ class UsuarioController extends Controller
             ])],
         ]);
 
-        // El modelo Usuario cifra automáticamente el password gracias al cast 'hashed'
+  
         Usuario::create([
             'nombre'   => $datos['nombre'],
             'correo'   => $datos['correo'],
@@ -70,7 +70,7 @@ class UsuarioController extends Controller
             'password' => 'nullable|string|min:8|confirmed',
         ]);
 
-        // Evitar que el administrador logueado se quite su propio rol de Admin o se desactive
+
         if ($usuario->id === Auth::id()) {
             if ((int) $datos['rol_id'] !== Usuario::ROL_ADMIN || !(bool) $datos['activo']) {
                 return redirect()->route('admin.usuarios.index')

@@ -12,7 +12,7 @@ class FacturaSeeder extends Seeder
 {
     public function run(): void
     {
-        // Solo las órdenes que todavía no tienen factura (se puede ejecutar dos veces sin duplicar)
+
         $ordenes = Orden::where('estado', '!=', 'cancelada')
             ->doesntHave('factura')
             ->with(['items.prenda', 'cliente.usuario'])
@@ -36,12 +36,12 @@ class FacturaSeeder extends Seeder
                 $factura = Factura::create([
                     'orden_id'        => $orden->id,
                     'cai_id'          => $cai->id,
-                    // 000-001-01-00000001 (16 dígitos con el correlativo de 8)
+
                     'numero'          => sprintf('%s-%s-%s-%08d',
                         $cai->establecimiento, $cai->punto_emision,
                         $cai->tipo_documento, $cai->correlativo_actual),
-                    // Los datos del cliente se copian: la factura queda congelada
-                    'rtn_cliente'     => $orden->cliente->rtn,        // null = consumidor final
+
+                    'rtn_cliente'     => $orden->cliente->rtn,      
                     'nombre_cliente'  => $orden->cliente->usuario->nombre,
                     'importe_gravado' => $orden->subtotal,
                     'importe_exento'  => $orden->flete,
@@ -60,7 +60,7 @@ class FacturaSeeder extends Seeder
                 }
             }
 
-            // Guarda hasta dónde llegó el correlativo, para que la próxima factura sea la 6
+
             $cai->save();
         });
     }

@@ -7,7 +7,7 @@
     <div class="row justify-content-center">
         <div class="col-12 col-lg-9">
 
-            <!-- Encabezado -->
+
             <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
                 <div>
                     <p class="title-small text-muted mb-1">CONFIGURACIÓN DE CUENTA</p>
@@ -22,7 +22,7 @@
                 </span>
             </div>
 
-            <!-- Alerta de confirmación -->
+
             @if (session('status'))
                 <div class="alert alert-success alert-dismissible fade show rounded-0 border-0 shadow-sm mb-4" role="alert">
                     <i class="ri-checkbox-circle-line me-1 align-middle"></i> {{ session('status') }}
@@ -34,7 +34,7 @@
                 @csrf
                 @method('PUT')
 
-                <!-- SECCIÓN 1: Datos de Acceso -->
+
                 <div class="bg-white border p-4 mb-4 shadow-sm">
                     <h5 class="fw-bold text-uppercase mb-3">Datos de Cuenta</h5>
 
@@ -96,7 +96,7 @@
                 </div>
 
                 @if ($usuario->cliente)
-                    <!-- SECCIÓN 2: Datos Personales y Facturación -->
+
                     <div class="bg-white border p-4 mb-4 shadow-sm">
                         <h5 class="fw-bold text-uppercase mb-3">Información Personal y Facturación</h5>
 
@@ -145,7 +145,7 @@
                         </div>
                     </div>
 
-                    <!-- SECCIÓN 3: Ficha de Medidas -->
+
                     <div class="bg-light border p-4 mb-4">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <h5 class="fw-bold text-uppercase m-0">Mis Medidas Corporales</h5>
@@ -223,7 +223,7 @@
                     </div>
                 @endif
 
-                <!-- Botones de acción -->
+
                 <div class="d-flex justify-content-between align-items-center">
                     <a href="{{ url('/') }}" class="btn btn-outline-dark">
                         Volver a la tienda
@@ -235,7 +235,7 @@
             </form>
 
             @if ($usuario->cliente)
-                <!-- SECCIÓN 4: Prendas Sugeridas según tus Medidas -->
+
                 <div class="bg-white border p-4 mt-5 mb-4 shadow-sm">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div>
@@ -298,7 +298,7 @@
                     @endif
                 </div>
 
-                <!-- SECCIÓN 5: Historial de Compras y Seguimiento de Envíos -->
+
                 <div class="bg-white border p-4 shadow-sm">
                     <h5 class="fw-bold text-uppercase mb-3">Historial de Compras y Envíos</h5>
 

@@ -11,12 +11,12 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        // Una sola consulta para las métricas de ventas (sin contar canceladas)
+
         $ventas = Orden::where('estado', '!=', 'cancelada')
             ->selectRaw('COUNT(*) as ordenes, COALESCE(SUM(subtotal), 0) as total, COALESCE(AVG(subtotal), 0) as ticket')
             ->first();
 
-        // Una sola consulta para contar prendas por estado
+
         $porEstado = Prenda::join('estados_prenda', 'estados_prenda.id', '=', 'prendas.estado_id')
             ->selectRaw('estados_prenda.nombre as estado, COUNT(*) as total')
             ->groupBy('estados_prenda.nombre')

@@ -69,7 +69,7 @@
         </div>
     </div>
 
-    {{-- Modal para crear y editar --}}
+
     <div class="modal fade" id="modalPrenda" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <div class="modal-content">
@@ -213,7 +213,7 @@
         </div>
     </div>
 
-    {{-- Modal para confirmar eliminación --}}
+
     <div class="modal fade" id="modalEliminar" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -258,10 +258,10 @@
         const modalEliminar = new coreui.Modal(document.getElementById('modalEliminar'));
 
         let urlActual = null;
-        let metodoActual = 'POST'; // POST = crear, PUT = editar
+        let metodoActual = 'POST'; 
         let filaEliminar = null;
 
-        // ---------- Utilidades ----------
+   
         const esc = (t) => String(t ?? '').replace(/[&<>"']/g, c =>
             ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -305,7 +305,7 @@
 
         selectTipo.addEventListener('change', () => cargarTallas(selectTipo.value));
 
-        // Dibuja (o redibuja) una fila con los datos de la prenda
+
         function pintarFila(tr, p) {
             tr.id = 'fila-' + p.id;
             tr.innerHTML = `
@@ -334,7 +334,7 @@
             eliminar.dataset.codigo = p.sku;
         }
 
-        // ---------- Abrir el modal para CREAR ----------
+
         document.getElementById('btnNuevo').addEventListener('click', () => {
             form.reset();
             cajaErrores.classList.add('d-none');
@@ -346,7 +346,7 @@
             modalPrenda.show();
         });
 
-        // ---------- Botones de cada fila (Editar y Eliminar) ----------
+
         tbody.addEventListener('click', (e) => {
             const editar = e.target.closest('.btn-editar');
             if (editar) {
@@ -389,7 +389,7 @@
             }
         });
 
-        // ---------- Guardar (crear o editar) con fetch ----------
+
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             btnGuardar.disabled = true;
@@ -441,7 +441,7 @@
             }
         });
 
-        // ---------- Confirmar eliminar con fetch ----------
+
         const btnConfirmar = document.getElementById('btnConfirmarEliminar');
         btnConfirmar.addEventListener('click', async () => {
             const errorBox = document.getElementById('eliminarError');

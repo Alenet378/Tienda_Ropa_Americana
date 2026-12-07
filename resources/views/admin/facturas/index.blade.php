@@ -100,7 +100,6 @@
         </div>
     </div>
 
-    {{-- Modal de detalle --}}
     <div class="modal fade" id="modalDetalle" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <div class="modal-content">
@@ -132,7 +131,7 @@
         const lempiras = (n) => 'L ' + Number(n).toLocaleString('en-US',
             { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-        // "2027-12-31T00:00:00..." -> "31/12/2027" (sin convertir zona horaria)
+
         const fecha = (iso) => String(iso).slice(0, 10).split('-').reverse().join('/');
 
         function pintarDetalle(f) {

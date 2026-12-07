@@ -61,7 +61,6 @@
         </div>
     </div>
 
-    {{-- Modal de detalle --}}
     <div class="modal fade" id="modalDetalle" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <div class="modal-content">

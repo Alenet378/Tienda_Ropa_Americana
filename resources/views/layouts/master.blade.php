@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 
-<!-- Head -->
+
 <head>
-  <!-- Page Meta Tags-->
+
   <meta charset="utf-8">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,12 +12,12 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="keywords" content="">
 
-  <!-- Custom Google Fonts-->
+
   <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Roboto:wght@300;400;700&display=auto"
     rel="stylesheet">
 
-  <!-- Favicon -->
+
   <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('theme/assets/images/favicon/apple-touch-icon.png') }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('theme/assets/images/favicon/favicon-32x32.png') }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('theme/assets/images/favicon/favicon-16x16.png') }}">
@@ -26,61 +26,49 @@
   <meta name="msapplication-TileColor" content="#da532c">
   <meta name="theme-color" content="#ffffff">
 
-  <!-- Vendor CSS -->
+
   <link rel="stylesheet" href="{{ asset('theme/assets/css/libs.bundle.css') }}" />
 
-  <!-- Main CSS -->
+
   <link rel="stylesheet" href="{{ asset('theme/assets/css/theme.bundle.css') }}" />
 
-  <!-- Fix for custom scrollbar if JS is disabled-->
+
   <noscript>
     <style>
-      /**
-          * Reinstate scrolling for non-JS clients
-          */
+
       .simplebar-content-wrapper {
         overflow: auto;
       }
     </style>
   </noscript>
 
-  <!-- Page Title -->
+
   <title>@yield('title', 'Lorenas Boutique')</title>
 
 </head>
 <body class="">
 
-    <!-- Navbar -->
-    <!-- Navbar -->
+
     <nav class="navbar navbar-expand-lg navbar-light bg-white flex-column border-0 sticky-top ">
         <div class="container-fluid">
             <div class="w-100">
                 <div class="d-flex justify-content-between align-items-center flex-wrap">
     
-                    <!-- Logo-->
+
                     <a class="navbar-brand fw-bold fs-3 m-0 p-0 flex-shrink-0 order-0" href="{{ route('home') }}">
                         <div class="d-flex align-items-center">
                             <img src="{{ asset('Lorenas.png') }}" alt="Logo lorenas" class="img-fluid" style="height: 75px; width: auto; object-fit: contain;">
                         </div>
                     </a>
-                    <!-- / Logo-->
-    
-                    <!-- Navbar Icons-->
+
                     <ul class="list-unstyled mb-0 d-flex align-items-center order-1 order-lg-2 nav-sidelinks">
-    
-                        <!-- Mobile Nav Toggler-->
+
                         <li class="d-lg-none">
                             <span class="nav-link text-body d-flex align-items-center cursor-pointer" data-bs-toggle="collapse"
                                 data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false"
                                 aria-label="Toggle navigation"><i class="ri-menu-line ri-lg me-1"></i> Menu</span>
                         </li>
-                        <!-- /Mobile Nav Toggler-->
-                         
-                        <!-- Navbar Login / Logout-->
-                      
-                      <!-- /Navbar Login / Logout-->
-    
-                        <!-- Navbar Cart Icon-->
+
                         <li class="ms-1 d-inline-block position-relative dropdown-cart">
                             <button class="nav-link me-0 disable-child-pointer border-0 p-0 bg-transparent text-body"
                                 type="button" id="contadorCarrito">
@@ -88,26 +76,24 @@
                             </button>
                             <div class="cart-dropdown dropdown-menu">
                             
-                                <!-- Cart Header-->
+
                                 <div class="d-flex justify-content-between align-items-center border-bottom pt-3 pb-4">
                                     <h6 class="fw-bolder m-0">Resumen del carrito</h6>
                                     <i class="ri-close-circle-line text-muted ri-lg cursor-pointer btn-close-cart"></i>
                                 </div>
-                                <!-- / Cart Header-->
+
                             
                                 <div id="row_product">
                                 </div>
-                                <!-- /Cart Items-->
-                            
-                                <!-- Cart Summary-->
+
                                 <div>
                                     <div class="pt-3">
                                         <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-start mb-4 mb-md-2">
                                             <div>
                                                 <p class="m-0 fw-bold fs-5">Total</p>
-                                                <span class="text-muted small">Impuestos incluidos de <!-- Impuestos incluidos en HNL --></span>
+                                                <span class="text-muted small">Impuestos incluidos de</span>
                                             </div>
-                                            <p class="m-0 fs-5 fw-bold"><!-- Total de el carrito en HNL --></p>
+                                            <p class="m-0 fs-5 fw-bold"></p>
                                         </div>
                                     </div>
                                     @auth
@@ -119,31 +105,28 @@
                                     @endauth
                                     <a href="{{ route('checkout') }}" class="btn btn-dark w-100 text-center mt-2" role="button">Proceder a comprar</a>
                                 </div>
-                                <!-- / Cart Summary-->
                               </div>
                             
     
                         </li>
-                        <!-- /Navbar Cart Icon-->
+ 
     
                     </ul>
-                    <!-- Navbar Icons-->                
 
-                    <!-- Main Navigation-->
                     <div class="flex-shrink-0 collapse navbar-collapse navbar-collapse-light w-auto flex-grow-1 order-2 order-lg-1"
                         id="navbarNavDropdown">
 
-                        <!-- Menu-->
+
                         <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
 
-                            <!-- Visible para TODOS (visitantes, clientes, empleados y admin) -->
+
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('prendas.catalogo') }}" role="button">
                                     Catálogo
                                 </a>
                             </li>
 
-                            <!-- Módulos operativos: SOLO Administrador y Empleado -->
+
                             @auth
                                 @if (in_array(Auth::user()->rol_id, [\App\Models\Usuario::ROL_ADMIN, \App\Models\Usuario::ROL_EMPLEADO]))
                                     <li class="nav-item dropdown">
@@ -180,7 +163,7 @@
                                 @endif
                             @endauth
 
-                            <!-- Menú de Cuenta -->
+
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     @auth
@@ -199,7 +182,7 @@
                                             <a class="dropdown-item" href="{{ route('profile.edit') }}">Mi Perfil</a>
                                         </li>
 
-                                        <!-- SOLO Administrador (1) -->
+    
                                         @if (Auth::user()->rol_id === \App\Models\Usuario::ROL_ADMIN)
                                             <li>
                                                 <a class="dropdown-item" href="{{ route('admin.usuarios.index') }}">Administración De Usuarios</a>
@@ -223,38 +206,22 @@
                             </li>
 
                         </ul>
-                        <!-- / Menu-->
+
 
                     </div>
-                    <!-- / Main Navigation-->
+
     
                 </div>
             </div>
         </div>
     </nav>
-    <!-- / Navbar-->    <!-- / Navbar-->
 
-    <!-- Main Section-->
     <section class="mt-0 overflow-hidden ">
-        <!-- Page Content Goes Here -->
 
-       
-
-<!-- Contenido dinamico del home -->
-        <!-- <div class="container-fluid px-4 mt-4">
-            @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{ session('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
-            
-        </div> -->
         @yield('contenido')
 
         <div class="container-fluid">
-            <!-- Instagram-->
-            <!-- Swiper Instagram -->
+
             <div data-aos="fade-in">
               <h3 class="title-small text-muted text-center mb-3 mt-5"><i class="ri-instagram-line align-bottom"></i>
                 #OLDSKOOL
@@ -286,7 +253,7 @@
                   }'>
                 <div class="swiper-wrapper mb-5">
             
-                  <!-- Start of instagram slideshow loop for items-->
+
                   <div class="swiper-slide flex-column">
                     <picture>
                       <img
@@ -367,22 +334,19 @@
                         alt="">
                     </picture>
                   </div>
-                  <!-- / end of items loop-->
+
             
                 </div>
               </div>
             </div>
             </div>
-            <!-- /Swiper Instagram-->
-            <!-- / Instagram-->
+
 
         </div>
 
-        <!-- /Page Content -->
-    </section>
-    <!-- / Main Section-->
 
-    <!-- Footer -->
+    </section>
+
     <footer class="border-top py-5 mt-4  ">
         <div class="container-fluid">
             <div class="d-flex justify-content-between align-items-center flex-column flex-lg-row">
@@ -412,14 +376,10 @@
                 </div>
             </div>
         </div>
-    </footer>    <!-- / Footer-->
-
-
-    <!-- Theme JS -->
-    <!-- Vendor JS -->
+    </footer>   
     <script src="{{ asset('theme/assets/js/vendor.bundle.js') }}"></script>
     
-    <!-- Theme JS -->
+
     <script src="{{ asset('theme/assets/js/theme.bundle.js') }}"></script>
 
     <script>
@@ -605,7 +565,7 @@
     document.addEventListener('click', async (event) => {
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
 
-        // 1. Agregar prenda al carrito
+
         const botonAgregar = event.target.closest('.btn-agregar-carrito');
         if (botonAgregar) {
             event.preventDefault();
@@ -645,7 +605,6 @@
             return;
         }
 
-        // 2. Eliminar prenda del carrito
         const botonEliminar = event.target.closest('.btn-eliminar-item');
         if (botonEliminar) {
             event.preventDefault();

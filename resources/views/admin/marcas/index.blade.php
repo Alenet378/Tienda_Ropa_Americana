@@ -27,7 +27,7 @@
         </div>
     @endif
 
-    {{-- Formulario rápido para agregar --}}
+
     <div class="card mb-4">
         <div class="card-header"><strong>Nueva marca</strong></div>
         <div class="card-body">
@@ -44,7 +44,7 @@
         </div>
     </div>
 
-    {{-- Tabla --}}
+
     <div class="card mb-4">
         <div class="card-header"><strong>Listado de marcas</strong></div>
         <div class="card-body">
@@ -89,7 +89,7 @@
             </div>
         </div>
     </div>
-    {{-- Modal Editar único --}}
+
     <div class="modal fade" id="modalEditarMarca" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <form id="formEditarMarca" method="POST" class="modal-content">

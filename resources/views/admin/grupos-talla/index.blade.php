@@ -27,7 +27,7 @@
         </div>
     @endif
 
-    {{-- Formulario rápido para agregar --}}
+
     <div class="card mb-4">
         <div class="card-header"><strong>Nuevo grupo de talla</strong></div>
         <div class="card-body">
@@ -49,7 +49,7 @@
         </div>
     </div>
 
-    {{-- Tabla --}}
+
     <div class="card mb-4">
         <div class="card-header"><strong>Listado de grupos de talla</strong></div>
         <div class="card-body">
@@ -98,7 +98,7 @@
         </div>
     </div>
 
-    {{-- Modal Editar único --}}
+
     <div class="modal fade" id="modalEditarGrupo" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <form id="formEditarGrupo" method="POST" class="modal-content">

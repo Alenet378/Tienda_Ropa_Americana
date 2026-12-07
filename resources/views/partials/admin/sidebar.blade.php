@@ -105,7 +105,7 @@
 
         <li class="nav-title">Administración</li>
 
-        <!-- SOLO Administrador (rol_id = 1) -->
+
         @if (Auth::user()->rol_id === \App\Models\Usuario::ROL_ADMIN)
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('admin.usuarios.index') }}">
