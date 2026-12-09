@@ -20,11 +20,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-<<<<<<< HEAD
-         URL::forceScheme('https');
-=======
-       // URL::forceScheme('https');
->>>>>>> da0ff62d01be213dcbde3e486a110be8ac1fb9fc
+
+        URL::forceScheme('https');
 
         if($this->app->environment('production')){
             
