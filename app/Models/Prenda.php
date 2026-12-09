@@ -18,7 +18,7 @@ class Prenda extends Model
     {
         return [
             'precio'        => 'decimal:2',
-            'fecha_ingreso' => 'date',
+            'fecha_ingreso' => 'date:Y-m-d',
         ];
     }
     //Son funcioens donde aparece la prneda, o los llamados que hace la prenda de otras tablas

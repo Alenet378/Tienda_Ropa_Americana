@@ -9,6 +9,8 @@ use App\Models\Marca;
 use App\Models\TipoPrenda;
 use App\Models\Talla;
 use App\Models\Condicion;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class PrendaControllerG extends Controller
 {
@@ -128,20 +130,25 @@ class PrendaControllerG extends Controller
     
 public function buscar(Request $request)
 {
-    // Validación
     $request->validate([
         'buscar' => 'required|string|max:100',
     ]);
 
     $termino = trim($request->input('buscar'));
+    $clienteId = Auth::user()?->cliente?->id;
 
-    $prendas = Prenda::with(['marca', 'tipoPrenda', 'estado'])
+    $prendas = Prenda::with([
+        'marca',
+        'tipoPrenda',
+        'estado',
+        'carritoItem' => function ($query) {
+            $query->where('bloqueada_hasta', '>', now())->with('carrito');
+        },
+    ])
         ->whereHas('estado', function ($query) {
             $query->where('nombre', 'Disponible');
         })
         ->where(function ($query) use ($termino) {
-
-            // Buscar por nombre, descripción, marca o categoría
             $query->whereRaw(
                 "nombre COLLATE utf8mb4_general_ci LIKE ?",
                 ["%{$termino}%"]
@@ -165,11 +172,15 @@ public function buscar(Request $request)
         })
         ->get();
 
-    // Agregar la URL pública de cada imagen
-    $prendas->transform(function ($prenda) {
+    $prendas->transform(function ($prenda) use ($clienteId) {
         $prenda->imagen_url = $prenda->imagen
-            ? \Illuminate\Support\Facades\Storage::disk('public')->url($prenda->imagen)
+            ? Storage::disk('public')->url($prenda->imagen)
             : null;
+
+        $reserva = $prenda->carritoItem;
+        $prenda->reservada = $reserva !== null;
+        $prenda->reservada_por_mi = $reserva !== null
+            && (int) $reserva->carrito?->cliente_id === (int) $clienteId;
 
         return $prenda;
     });
@@ -204,12 +215,17 @@ public function filtrarCatalogo(Request $request)
         'condicion' => 'nullable|integer',
     ]);
 
+    $clienteId = Auth::user()?->cliente?->id;
+
     $consulta = Prenda::with([
         'marca',
         'tipoPrenda',
         'talla',
         'condicion',
-        'estado'
+        'estado',
+        'carritoItem' => function ($query) {
+            $query->where('bloqueada_hasta', '>', now())->with('carrito');
+        },
     ])->whereHas('estado', function ($query) {
         $query->where('nombre', 'Disponible');
     });
@@ -236,10 +252,15 @@ public function filtrarCatalogo(Request $request)
 
     $prendas = $consulta->get();
 
-    $prendas->transform(function ($prenda) {
+    $prendas->transform(function ($prenda) use ($clienteId) {
         $prenda->imagen_url = $prenda->imagen
-            ? \Illuminate\Support\Facades\Storage::disk('public')->url($prenda->imagen)
+            ? Storage::disk('public')->url($prenda->imagen)
             : null;
+
+        $reserva = $prenda->carritoItem;
+        $prenda->reservada = $reserva !== null;
+        $prenda->reservada_por_mi = $reserva !== null
+            && (int) $reserva->carrito?->cliente_id === (int) $clienteId;
 
         return $prenda;
     });
@@ -247,4 +268,114 @@ public function filtrarCatalogo(Request $request)
     return response()->json($prendas);
 }
 
+
+// Mostrar prendas nuevas en home
+public function home()
+{
+    $clienteId = Auth::user()?->cliente?->id;
+
+    $prendas = Prenda::with([
+        'marca',
+        'tipoPrenda',
+        'talla',
+        'condicion',
+        'estado',
+        'carritoItem' => function ($query) {
+            $query->where('bloqueada_hasta', '>', now())->with('carrito');
+        },
+    ])
+    ->whereHas('estado', function ($query) {
+        $query->where('nombre', 'Disponible');
+    })
+    ->orderByDesc('fecha_ingreso')
+    ->take(4)
+    ->get();
+
+    $prendas->transform(function ($prenda) use ($clienteId) {
+        $prenda->imagen_url = $prenda->imagen
+            ? Storage::disk('public')->url($prenda->imagen)
+            : null;
+
+        $reserva = $prenda->carritoItem;
+        $prenda->reservada = $reserva !== null;
+        $prenda->reservada_por_mi = $reserva !== null
+            && (int) $reserva->carrito?->cliente_id === (int) $clienteId;
+
+        return $prenda;
+    });
+
+    return view('modulo2.home', [
+        'prendas' => $prendas,
+        'buscar' => request('buscar')
+    ]);
+}
+
+// Funcion para listar prendas en la pagina detalles
+
+public function detalle(Prenda $prenda)
+{
+    $clienteId = Auth::user()?->cliente?->id;
+
+    $prenda->load([
+        'marca',
+        'tipoPrenda',
+        'talla',
+        'condicion',
+        'estado',
+        'carritoItem' => function ($query) {
+            $query->where('bloqueada_hasta', '>', now())->with('carrito');
+        },
+    ]);
+
+    abort_unless(
+        $prenda->estado &&
+        $prenda->estado->nombre === 'Disponible',
+        404
+    );
+
+    $prenda->imagen_url = $prenda->imagen
+        ? \Illuminate\Support\Facades\Storage::disk('public')->url($prenda->imagen)
+        : null;
+
+    $reservaPrincipal = $prenda->carritoItem;
+    $prenda->reservada = $reservaPrincipal !== null;
+    $prenda->reservada_por_mi = $reservaPrincipal !== null
+        && (int) $reservaPrincipal->carrito?->cliente_id === (int) $clienteId;
+
+    $relacionadas = Prenda::with([
+        'marca',
+        'tipoPrenda',
+        'talla',
+        'condicion',
+        'estado',
+        'carritoItem' => function ($query) {
+            $query->where('bloqueada_hasta', '>', now())->with('carrito');
+        },
+    ])
+        ->where('tipo_prenda_id', $prenda->tipo_prenda_id)
+        ->where('id', '!=', $prenda->id)
+        ->whereHas('estado', function ($query) {
+            $query->where('nombre', 'Disponible');
+        })
+        ->latest('fecha_ingreso')
+        ->get();
+
+    $relacionadas->transform(function ($item) use ($clienteId) {
+        $item->imagen_url = $item->imagen
+            ? \Illuminate\Support\Facades\Storage::disk('public')->url($item->imagen)
+            : null;
+
+        $reserva = $item->carritoItem;
+        $item->reservada = $reserva !== null;
+        $item->reservada_por_mi = $reserva !== null
+            && (int) $reserva->carrito?->cliente_id === (int) $clienteId;
+
+        return $item;
+    });
+
+    return view('modulo2.detalle', compact(
+        'prenda',
+        'relacionadas'
+    ));
+}
 }

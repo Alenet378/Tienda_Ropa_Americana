@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class CostoPrenda extends Model
 {
+    protected $primaryKey = 'prenda_id';
+    public $incrementing = false;
     protected $table = 'costos_prenda';
 
     // Solo tiene created_at, no updated_at

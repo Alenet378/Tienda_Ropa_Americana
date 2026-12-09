@@ -12,7 +12,7 @@
         <p class="text-muted">Encuentra prendas únicas para tu estilo.</p>
     </div>
 
-    <!-- Buscador -->
+
     <div class="input-group input-group-lg mb-4">
         <input type="search" id="buscadorCatalogo" class="form-control" placeholder="Buscar prendas, marcas o categorías...">
         <button class="btn btn-dark" id="btnBuscar" type="button">
@@ -20,7 +20,7 @@
         </button>
     </div>
 
-    <!-- Filtros -->
+
     <div class="row g-3 mb-4">
 
         <div class="col-12 col-sm-6 col-lg-3">
@@ -88,7 +88,7 @@
 
 
 <script>
-    // Copia del buscador de home para reutilizar
+
 document.addEventListener('DOMContentLoaded', () => {
 
     const buscador = document.getElementById('buscadorCatalogo');
@@ -100,6 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const urlCatalogo = @json(route('prendas.catalogo.filtrar'));
 
+    window.cargarPrendas = cargarPrendas;
     async function cargarPrendas() {
 
         const parametros = new URLSearchParams({
@@ -136,117 +137,182 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function mostrarPrendasCatalogo(prendas) {
+    
+function mostrarPrendasCatalogo(prendas) {
 
-        resultados.replaceChildren();
+    resultados.replaceChildren();
 
-        if (prendas.length === 0) {
-            resultados.textContent = 'No se encontraron prendas disponibles.';
-            return;
-        }
-
-        const encabezado = document.createElement('h5');
-        encabezado.className = 'fw-bold mb-4';
-        encabezado.textContent = `Prendas encontradas: ${prendas.length}`;
-
-        const fila = document.createElement('div');
-        fila.className = 'row g-4';
-
-        prendas.forEach(prenda => {
-
-            const columna = document.createElement('div');
-            columna.className = 'col-12 col-sm-6 col-lg-3';
-
-            const contenido = document.createElement('div');
-            contenido.className = 'h-100';
-
-            const imagen = document.createElement('picture');
-            imagen.className = 'd-block mb-3 img-clip-shape-one';
-
-            if (prenda.imagen_url) {
-                const fotografia = document.createElement('img');
-                fotografia.src = prenda.imagen_url;
-                fotografia.alt = prenda.nombre;
-                fotografia.className = 'img-fluid w-100';
-                fotografia.style.aspectRatio = '4 / 5';
-                fotografia.style.objectFit = 'cover';
-                imagen.appendChild(fotografia);
-            } else {
-                const espacio = document.createElement('div');
-                espacio.className = 'bg-light d-flex align-items-center justify-content-center';
-                espacio.style.aspectRatio = '4 / 5';
-
-                const icono = document.createElement('i');
-                icono.className = 'ri-t-shirt-line text-secondary';
-                icono.style.fontSize = '3rem';
-
-                espacio.appendChild(icono);
-                imagen.appendChild(espacio);
-            }
-
-            // Etiqueta de pieza unica
-            const insignia = document.createElement('span');
-            insignia.className = 'badge bg-dark mb-2';
-            insignia.textContent = 'Pieza Única';
-
-            const marca = document.createElement('p');
-            marca.className = 'title-small mb-2 text-muted';
-            marca.textContent = prenda.marca?.nombre ?? 'Sin marca';
-
-            const nombre = document.createElement('h4');
-            nombre.className = 'lead fw-bold';
-            nombre.textContent = prenda.nombre;
-
-            const categoria = document.createElement('p');
-            categoria.className = 'text-muted mb-2';
-            categoria.textContent = prenda.tipo_prenda?.nombre ?? 'Sin categoría';
-
-            const descripcion = document.createElement('p');
-            descripcion.className = 'small text-muted mb-2';
-            descripcion.textContent = prenda.descripcion ?? 'Sin descripción';
-
-            const talla = document.createElement('p');
-            talla.className = 'small text-muted mb-2';
-            talla.textContent = `Talla: ${prenda.talla?.nombre ?? 'No especificada'}`;
-
-            const condicion = document.createElement('p');
-            condicion.className = 'small text-muted mb-2';
-            condicion.textContent = prenda.condicion?.nombre ?? 'Sin condición';
-
-            const precio = document.createElement('h5');
-            precio.className = 'fw-bold mb-3';
-            precio.textContent = `L. ${prenda.precio}`;
-
-            const boton = document.createElement('span');
-            boton.className = 'btn btn-psuedo align-self-start';
-            boton.textContent = 'Ver prenda';
-
-            contenido.append(
-                imagen,
-                insignia,
-                marca,
-                nombre,
-                categoria,
-                descripcion,
-                talla,
-                condicion,
-                precio,
-                boton
-            );
-
-            columna.appendChild(contenido);
-            fila.appendChild(columna);
-        });
-
-        resultados.append(encabezado, fila);
+    if (prendas.length === 0) {
+        resultados.textContent = 'No se encontraron prendas disponibles.';
+        return;
     }
 
-    // Cambios en filtros
+    const encabezado = document.createElement('h5');
+    encabezado.className = 'fw-bold mb-4';
+    encabezado.textContent = `Prendas encontradas: ${prendas.length}`;
+
+    const fila = document.createElement('div');
+    fila.className = 'row g-4';
+
+    prendas.forEach(prenda => {
+
+        const columna = document.createElement('div');
+        columna.className = 'col-12 col-sm-6 col-lg-3';
+
+
+        const card = document.createElement('div');
+        card.className = 'card border border-transparent position-relative overflow-hidden h-100 transparent';
+
+
+        const cardImg = document.createElement('div');
+        cardImg.className = 'card-img position-relative';
+
+
+        const badges = document.createElement('div');
+        badges.className = 'card-badges';
+
+        const insignia = document.createElement('span');
+        const indicador = document.createElement('span');
+        insignia.className = 'badge badge-card';
+
+        if (prenda.reservada) {
+            indicador.className = 'f-w-2 f-h-2 bg-warning rounded-circle d-block me-1';
+            insignia.append(indicador, document.createTextNode('Reservado'));
+        } else {
+            indicador.className = 'f-w-2 f-h-2 bg-success rounded-circle d-block me-1';
+            insignia.append(indicador, document.createTextNode('Pieza Única'));
+        }
+
+        badges.appendChild(insignia); 
+
+
+        const picture = document.createElement('picture');
+        picture.className = 'position-relative overflow-hidden d-block bg-light';
+
+        if (prenda.imagen_url) {
+
+            const fotografia = document.createElement('img');
+            fotografia.src = prenda.imagen_url;
+            fotografia.alt = prenda.nombre;
+            fotografia.className = 'w-100 img-fluid position-relative z-index-10';
+            fotografia.style.aspectRatio = '4 / 5';
+            fotografia.style.objectFit = 'cover';
+
+            picture.appendChild(fotografia);
+
+        } else {
+
+            const espacio = document.createElement('div');
+            espacio.className = 'd-flex align-items-center justify-content-center';
+            espacio.style.aspectRatio = '4 / 5';
+
+            const icono = document.createElement('i');
+            icono.className = 'ri-t-shirt-line text-secondary';
+            icono.style.fontSize = '3rem';
+
+            espacio.appendChild(icono);
+            picture.appendChild(espacio);
+        }
+
+        cardImg.append(badges, picture);
+
+
+        const cardBody = document.createElement('div');
+        cardBody.className = 'card-body px-0';
+
+        const marca = document.createElement('small');
+        marca.className = 'text-muted d-block';
+        marca.textContent = prenda.marca?.nombre ?? 'Sin marca';
+
+        const nombre = document.createElement('a');
+        nombre.className = 'text-decoration-none d-block fw-bold';
+        nombre.textContent = prenda.nombre;
+
+        const categoria = document.createElement('small');
+        categoria.className = 'text-muted d-block';
+        categoria.textContent = prenda.tipo_prenda?.nombre ?? 'Sin categoría';
+
+        const descripcion = document.createElement('small');
+        descripcion.className = 'text-muted d-block mt-1';
+        descripcion.textContent = prenda.descripcion ?? 'Sin descripción';
+
+        const talla = document.createElement('small');
+        talla.className = 'text-muted d-block';
+        talla.textContent = `Talla: ${prenda.talla?.nombre ?? 'No especificada'}`;
+
+        const condicion = document.createElement('small');
+        condicion.className = 'text-muted d-block';
+        condicion.textContent = prenda.condicion?.nombre ?? 'Sin condición';
+
+        const precio = document.createElement('p');
+        precio.className = 'mt-2 mb-0 small fw-bold';
+        precio.textContent = `L. ${prenda.precio}`;
+
+        const urlDetalle = @json(route('prendas.detalle', ['prenda' => '__ID__']));
+        const botones = document.createElement('div');
+        botones.innerHTML = `
+            <div class="d-flex flex-column align-items-start gap-2 mt-3">
+
+                <a href="${urlDetalle.replace('__ID__', encodeURIComponent(prenda.id))}"
+                class="btn btn-psuedo align-self-start">
+                    Ver prenda
+                </a>
+
+                @auth
+                    @if (Auth::user()->rol_id === \App\Models\Usuario::ROL_CLIENTE)
+                        ${prenda.reservada
+                            ? `<span class="badge bg-warning text-dark align-self-start py-2 px-3">
+                                <i class="ri-time-line me-1"></i>
+                                ${prenda.reservada_por_mi ? 'Reservado en tu carrito' : 'Reservado'}
+                            </span>`
+                            : `<button type="button"
+                                    class="btn btn-psuedo align-self-start text-success btn-agregar-carrito"
+                                    data-prenda-id="${prenda.id}">
+                                <i class="ri-shopping-cart-line me-1"></i>
+                                Agregar al carrito
+                            </button>`
+                        }
+                    @endif
+                @else
+                    ${prenda.reservada
+                        ? `<span class="badge bg-warning text-dark align-self-start py-2 px-3">
+                            <i class="ri-time-line me-1"></i> Reservado
+                        </span>`
+                        : `<a href="{{ route('login') }}" class="btn btn-psuedo align-self-start text-success">
+                            <i class="ri-shopping-cart-line me-1"></i>
+                            Inicia sesión para agregar
+                        </a>`
+                    }
+                @endauth
+            </div>
+        `;
+
+        cardBody.append(
+            marca,
+            nombre,
+            categoria,
+            descripcion,
+            talla,
+            condicion,
+            precio,
+            botones
+        );
+
+        card.append(cardImg, cardBody);
+        columna.appendChild(card);
+        fila.appendChild(columna);
+    });
+
+    resultados.append(encabezado, fila);
+}
+
+
+
     [categoria, marca, talla, condicion].forEach(filtro => {
         filtro.addEventListener('change', cargarPrendas);
     });
 
-    // Buscar
+
     document.getElementById('btnBuscar')
         .addEventListener('click', cargarPrendas);
 
@@ -257,7 +323,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Limpiar filtros
+
     document.getElementById('limpiarFiltros')
         .addEventListener('click', () => {
             buscador.value = '';
@@ -269,7 +335,6 @@ document.addEventListener('DOMContentLoaded', () => {
             cargarPrendas();
         });
 
-    // Carga inicial
     cargarPrendas();
 });
 </script>

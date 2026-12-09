@@ -16,7 +16,7 @@ class Fardo extends Model
     protected function casts(): array
     {
         return [
-            'fecha_llegada' => 'date',  
+            'fecha_llegada' => 'date:Y-m-d',  
         ];
     }
 

@@ -79,7 +79,7 @@
 
         <li class="nav-title">Ventas</li>
         <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('admin.ordenes.index') }}">
                 <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                     <path fill="var(--ci-primary-color, currentcolor)"
                         d="M334.627 16H48v480h424V153.373ZM440 166.627V168H320V48h1.373ZM80 464V48h208v152h152v264Z"
@@ -91,7 +91,7 @@
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('admin.facturas.index') }}">
                 <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                     <path fill="var(--ci-primary-color, currentcolor)"
                         d="M334.627 16H48v480h424V153.373ZM440 166.627V168H320V48h1.373ZM80 464V48h208v152h152v264Z"
@@ -104,20 +104,42 @@
         </li>
 
         <li class="nav-title">Administración</li>
+
+
+        @if (Auth::user()->rol_id === \App\Models\Usuario::ROL_ADMIN)
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.usuarios.index') }}">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                        <path fill="var(--ci-primary-color, currentcolor)"
+                            d="M384 200v-56a128 128 0 0 0-256 0v56H88v128c0 92.635 75.364 168 168 168s168-75.365 168-168V200Zm-224-56a96 96 0 0 1 192 0v56H160Zm232 184c0 74.99-61.01 136-136 136s-136-61.01-136-136v-96h272Z"
+                            class="ci-primary" />
+                    </svg>
+                    Usuarios
+                </a>
+            </li>
+        @endif
+
         <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('home') }}">
                 <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                     <path fill="var(--ci-primary-color, currentcolor)"
-                        d="M384 200v-56a128 128 0 0 0-256 0v56H88v128c0 92.635 75.364 168 168 168s168-75.365 168-168V200Zm-224-56a96 96 0 0 1 192 0v56H160Zm232 184c0 74.99-61.01 136-136 136s-136-61.01-136-136v-96h272Z"
+                        d="M256 19.27 25.637 249.638 19.27 256 32 268.73l6.363-6.367L64 236.727V496h384V236.727l25.637 25.636L480 268.73 492.73 256l-6.367-6.363ZM416 464H96V204.727l160-160 160 160Z"
                         class="ci-primary" />
                 </svg>
-                Usuarios
+                Volver a la tienda
             </a>
         </li>
+
         <li class="nav-item">
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="btn btn-link text-danger">
+                <button type="submit" class="nav-link border-0 bg-transparent text-danger w-100 text-start">
+                    <svg class="nav-icon text-danger" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                        <path fill="currentColor"
+                            d="M400 48H112a24.028 24.028 0 0 0-24 24v120h32V80h272v352H120V320H88v120a24.028 24.028 0 0 0 24 24h288a24.028 24.028 0 0 0 24-24V72a24.028 24.028 0 0 0-24-24" />
+                        <path fill="currentColor"
+                            d="M244.686 331.314 316 260l-71.314-71.314-22.627 22.628L254.745 244H40v32h214.745l-32.686 32.686z" />
+                    </svg>
                     Cerrar sesión
                 </button>
             </form>

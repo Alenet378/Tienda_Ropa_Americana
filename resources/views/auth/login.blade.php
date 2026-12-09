@@ -6,20 +6,20 @@
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Custom Google Fonts-->
+
   <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Roboto:wght@300;400;700&display=auto" rel="stylesheet">
 
-  <!-- Favicon -->
+
   <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/login/images/favicon/apple-touch-icon.png') }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/login/images/favicon/favicon-32x32.png') }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/login/images/favicon/favicon-16x16.png') }}">
   <meta name="theme-color" content="#ffffff">
 
-  <!-- Vendor CSS -->
+
   <link rel="stylesheet" href="{{ asset('assets/login/css/libs.bundle.css') }}" />
 
-  <!-- Main CSS -->
+
   <link rel="stylesheet" href="{{ asset('assets/login/css/theme.bundle.css') }}" />
 
   <noscript>
@@ -37,7 +37,7 @@
 
     <section class="mt-0 overflow-hidden vh-100 d-flex justify-content-center align-items-center p-4">
         <div class="col col-md-8 col-lg-6 col-xxl-5">
-            <!-- Logo-->
+
             <a class="navbar-brand fw-bold fs-3 flex-shrink-0 order-0 align-self-center justify-content-center d-flex mx-0 px-0 mb-3" href="{{ url('/') }}">
                 <div class="d-flex align-items-center">
                     <img src="{{ asset('Lorenas.png') }}" alt="Logo Lorena's" class="img-fluid" style="max-height: 180px;">
@@ -98,10 +98,9 @@
         </div>
     </section>
 
-    <!-- Vendor JS -->
+
     <script src="{{ asset('assets/login/js/vendor.bundle.js') }}"></script>
-    
-    <!-- Theme JS -->
+
     <script src="{{ asset('assets/login/js/theme.bundle.js') }}"></script>
 </body>
 
